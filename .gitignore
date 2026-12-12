@@ -1,0 +1,12 @@
+# PLFS microdata must not be shared publicly (MoSPI terms) - keep it off GitHub
+data/raw/
+data/processed/
+data/practice_raw/
+data/practice/
+outputs_practice/
+__pycache__/
+
+# Extra guard: never commit survey microdata files anywhere in the repo
+*.dta
+*.zip
+*.parquet
