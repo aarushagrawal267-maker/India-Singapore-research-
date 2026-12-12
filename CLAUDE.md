@@ -12,6 +12,8 @@ Done:
   - `index.html`: interactive explorer home (job checker, draw-it game, job map, Singapore trend trap, quiz). Data in `docs/data/explore_data.js`, built by `src/build_explore.py` from the published dashboard data + outputs (no microdata).
   - `research/index.html` (research overview) and `research/dashboard.html` (research dashboard). `docs/research/dashboard_template.html` + `src/build_dashboard.py` regenerate the dashboard.
   - `docs/dashboard.html` is only a redirect to `research/dashboard.html` (old address).
+  - All pages are dark for every visitor (`color-scheme:dark` + `<meta name="color-scheme" content="dark">`; the student preferred black). The light palette is still in the `light-dark()` values: switch `color-scheme` back to `light dark` to follow the visitor's device again.
+  - Design was polished with the unslop skill (github.com/heydamir/unslop, CC BY 4.0) in polish mode: no emoji, no exclamation marks, no all-caps labels, headings weight 600, 4px spacing grid, one easing curve. Keep to that when editing.
 - A private copy of the dashboard also exists as a claude.ai artifact: https://claude.ai/artifact/3uYBPZtnZfJHSJNCvyiRAQ
 
 Not done (next steps, in order):
