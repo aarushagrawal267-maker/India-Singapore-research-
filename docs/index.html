@@ -3,159 +3,669 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Has AI hit young workers in India and Singapore?</title>
-<meta name="claude:search" content="Home page of a student research project on whether generative AI has reduced jobs for young workers in India and Singapore, compared with the United States. Visitors read the question, the three headline findings, the method and limitations, and follow links to an interactive dashboard, the working paper and the code. Styled like a Swiss timetable with large figures and red accents.">
-<meta name="description" content="Student research project: has generative AI reduced jobs for young workers in India and Singapore? Evidence from national labour force surveys, with the US as a benchmark.">
+<title>Will AI take your first job? India and Singapore explorer</title>
+<meta name="description" content="Interactive explorer: check how exposed any job is to generative AI, guess what happened to young workers in India and Singapore after ChatGPT, and test yourself. Based on independent research by Aarush Agrawal using national labour force surveys.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#d9d9d9,#2c2c2c);--red:#e4002b;--soft:light-dark(#f3f3f3,#181818)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#646464,#a0a0a0);
+  --rule:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f4f4f2,#181818);--card:light-dark(#fff,#141414);
+  --red:#e4002b;--young:light-dark(#e4002b,#ff4d5e);--older:light-dark(#1b64be,#519ced);
+  --g0:light-dark(#f0a08c,#fbd0c4);--g1:light-dark(#e8806a,#f6a891);--g2:light-dark(#dc5f4a,#ef7f63);
+  --g3:light-dark(#c63f2f,#e4583c);--g4:light-dark(#a3261c,#c83a22);--g5:light-dark(#7a140e,#9e2a17);
+  --good:light-dark(#0b7a3b,#4cc47c)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:10px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{border-top:6px solid var(--ink);padding:28px 0 40px}
-p{max-width:68ch}.mute{color:var(--mute)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,44px);max-width:22ch}
+h3{font-size:20px}
 a{color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+p{max-width:66ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mute{color:var(--mute)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+section.block{border-top:6px solid var(--ink);padding:40px 0 56px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:2px solid var(--ink);background:var(--bg);font-weight:700;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--soft)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border:1.5px solid var(--rule);background:var(--card);border-radius:999px;font-size:15px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.axis text{fill:var(--mute);font-size:12px}
+.axis line,.grid line{stroke:var(--rule)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:7px 9px;display:none;z-index:5;max-width:260px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:20px;border-top:3px solid}
+.legend i.dash{border-top-style:dashed}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:50%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:18px 0;font-size:15px}
-nav .links{display:flex;flex-wrap:wrap;gap:6px 20px}
-nav a{text-decoration:none;padding:10px 0}
-nav a:hover,nav a:focus-visible{text-decoration:underline}
-.name{font-stretch:112%;font-weight:800}
-.hero{padding:24px 0 8px}
-.hero h1{font-size:clamp(34px,6vw,60px);max-width:18ch}
-.lede{font-size:clamp(18px,2vw,21px);margin:18px 0 0;max-width:60ch}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:30px 0 0;border-top:1px solid var(--rule)}
-.fig{padding:18px 18px 20px 0;border-bottom:1px solid var(--rule)}
-.fig .big{font-size:clamp(48px,7vw,80px)}
-.fig .big.red{color:var(--red)}
-.fig b{display:block;margin-top:8px;font-size:15px;text-transform:none}
-.fig p{margin:4px 0 0;font-size:15px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:16px}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
-.btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;min-height:58px}
+.brand{font-stretch:115%;font-weight:800;text-decoration:none;font-size:17px}
+.brand em{font-style:normal;color:var(--red)}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px}
+.top nav a{text-decoration:none;padding:8px 0}
+.top nav a:hover{text-decoration:underline}
+.top nav a.res{font-weight:700;border-bottom:2px solid var(--red)}
+section,.card{scroll-margin-top:72px}
+@media (max-width:700px){.top{position:static}.top .wrap{padding-top:8px;padding-bottom:4px}.top nav{gap:0 14px;font-size:14px}section,.card{scroll-margin-top:8px}}
 </style>
-<header class="wrap">
-  <nav>
-    <span class="name">Aarush Agrawal</span>
-    <span class="links"><a href="dashboard.html">Dashboard</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#cite">Cite</a><a id="nav-code" href="#code">Code</a></span>
-  </nav>
-  <div class="hero">
-    <h1>Has generative AI hit young workers in India and Singapore?</h1>
-    <p class="lede">After ChatGPT, young workers in AI-exposed jobs in the United States fell sharply behind. Using national labour force surveys, I test whether the same has happened in India and Singapore. So far, it has not.</p>
-    <div class="figs">
-      <div class="fig"><div class="big">−2.5%</div><b>India, not significant</b><p>Young (20–29) vs older (30–59) workers, per 1 SD more AI exposure, after ChatGPT. 95% CI −5.3% to +0.4%.</p></div>
-      <div class="fig"><div class="big">−0.5%</div><b>Singapore, not significant</b><p>Same comparison, after allowing for a decline that began in 2015. 95% CI −11.0% to +11.3%.</p></div>
-      <div class="fig"><div class="big red">−19%</div><b>United States, benchmark</b><p>Young workers in AI-exposed jobs vs less-exposed peers, 2022–2026 (Stanford Digital Economy Lab).</p></div>
-    </div>
-    <div class="cta">
-      <a class="btn main" href="dashboard.html">Open the interactive dashboard</a>
-      <a class="btn" id="paper-link" href="#cite" aria-disabled="true">Working paper (coming soon)</a>
-      <a class="btn" id="code-link" href="#code">Code and data</a>
-    </div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">AI &amp; <em>First Jobs</em></a>
+    <nav aria-label="Sections">
+      <a href="#check">Check a job</a><a href="#draw">Draw it</a><a href="#map">Job map</a><a href="#singapore">Singapore</a><a href="#quiz">Quiz</a><a class="res" href="research/index.html">Research →</a>
+    </nav>
   </div>
 </header>
 
 <style>
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}
-.three h3{font-size:19px;margin:12px 0 4px;font-stretch:112%}
-.three p{font-size:16px;margin:0 0 10px}
+.hero{padding:48px 0 24px}
+.hero h1{font-size:clamp(42px,8vw,92px);max-width:13ch}
+.hero h1 span{color:var(--red)}
+.lede{font-size:clamp(18px,2.2vw,22px);margin:20px 0 0;max-width:58ch}
+.search{position:relative;max-width:640px;margin:30px 0 14px}
+.search input{width:100%;min-height:62px;padding:0 20px 0 52px;font-size:20px;border:3px solid var(--ink);background:var(--card);border-radius:0}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;pointer-events:none}
+.search ul{position:absolute;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:var(--card);border:3px solid var(--ink);border-top:0;max-height:320px;overflow:auto;z-index:10}
+.search li{padding:11px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.search li small{color:var(--mute);white-space:nowrap}
+.search li[aria-selected=true],.search li:hover{background:var(--soft)}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.try .mute{font-size:15px;margin-right:4px}
 </style>
-<section class="wrap" id="findings">
-  <h2>What I found</h2>
-  <div class="three">
-    <div>
-      <h3>India: no clear effect</h3>
-      <p>Across 2.41 million survey records from 2021 to 2025, young workers in AI-exposed jobs moved in step with older workers after ChatGPT. In salaried office and professional jobs, where AI should matter most, they did slightly better (+3.8%, not significant). The result holds in 15 versions of the test.</p>
+<section class="wrap hero" id="check" aria-labelledby="h-hero">
+  <p class="kicker">India · Singapore · 2.4 million survey records</p>
+  <h1 id="h-hero">Will AI take your <span>first job?</span></h1>
+  <p class="lede">Type any job. See how much of its work generative AI could do, and what has actually happened to young workers in it in India and Singapore since ChatGPT arrived in November 2022.</p>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></svg>
+    <label for="q" class="sr">Search for a job</label>
+    <input id="q" type="text" autocomplete="off" placeholder="Try “software”, “teacher”, “driver”…" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+    <ul id="q-list" role="listbox" hidden></ul>
+  </div>
+  <div class="try"><span class="mute">Popular:</span><span class="chips" id="popular"></span><button class="btn" id="surprise" type="button">🎲 Surprise me</button></div>
+</section>
+
+<style>
+.card{display:none;margin:12px 0 0;border:3px solid var(--ink);background:var(--card)}
+.card.on{display:block;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 20px;padding:22px 24px 4px}
+.card-head h3{font-size:clamp(24px,3.4vw,34px);max-width:26ch}
+.card-head .acts{display:flex;gap:8px;flex-wrap:wrap}
+.card-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--rule);margin-top:16px}
+@media (max-width:980px){.card-grid{grid-template-columns:1fr}}
+.pane{padding:20px 24px 24px;border-right:1px solid var(--rule)}
+.pane:last-child{border-right:0}
+@media (max-width:980px){.pane{border-right:0;border-bottom:1px solid var(--rule)}.pane:last-child{border-bottom:0}}
+.pane h4{margin:0 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.pane .small{font-size:14px;margin:6px 0 0}
+.gauge{width:100%;max-width:260px;display:block;margin:6px auto 0}
+.gauge .needle{transition:transform 1s cubic-bezier(.2,.9,.3,1.2);transform-origin:130px 130px}
+.gauge-cat{display:inline-block;padding:4px 10px;font-weight:800;font-size:15px;color:#fff;margin-top:2px}
+.pct{font-size:clamp(34px,4vw,46px);font-weight:800;font-stretch:112%;line-height:1;margin-top:14px}
+.verdict{font-size:16px;margin:8px 0 0}
+.stat-row{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 0;font-size:15px}
+.stat-row b{font-size:22px;font-stretch:110%}
+.nodata{padding:30px 0;color:var(--mute)}
+</style>
+<div class="wrap">
+  <article class="card" id="card" aria-live="polite" aria-labelledby="c-title">
+    <div class="card-head">
+      <div><p class="kicker" style="margin:0 0 6px" id="c-kicker">Your job</p><h3 id="c-title"></h3></div>
+      <div class="acts"><button class="btn" id="c-share" type="button">Copy link to this job</button></div>
     </div>
-    <div>
-      <h3>Singapore: an older slide</h3>
-      <p>A simple before-and-after comparison suggests a −12.2% drop for young workers in exposed jobs. But the yearly data show that decline began in 2015, years before ChatGPT. Allowing for it, the change after ChatGPT is −0.5%.</p>
+    <div class="card-grid">
+      <div class="pane">
+        <h4>AI exposure</h4>
+        <svg class="gauge" id="gauge" viewBox="-22 0 304 150" role="img" aria-labelledby="g-desc"><desc id="g-desc"></desc></svg>
+        <div style="text-align:center"><span class="gauge-cat" id="c-cat"></span></div>
+        <div class="pct" id="c-pct"></div>
+        <p class="verdict" id="c-verdict"></p>
+        <p class="small mute">Exposure means AI could do or change many of the job's tasks. It does not mean the job disappears: often AI helps the worker instead.</p>
+      </div>
+      <div class="pane">
+        <h4>India: what happened</h4>
+        <p class="small mute" id="c-in-sub"></p>
+        <div class="legend"><span><i style="border-color:var(--young)"></i>Young (20–29)</span><span><i class="dash" style="border-color:var(--older)"></i>Older (30–59)</span></div>
+        <div class="chart" id="c-in"></div>
+        <div class="stat-row" id="c-in-stats"></div>
+        <p class="verdict" id="c-in-verdict"></p>
+      </div>
+      <div class="pane">
+        <h4>Singapore: same kind of work</h4>
+        <p class="small mute" id="c-sg-sub"></p>
+        <div class="legend"><span><i style="border-color:var(--young)"></i>Young (20–29)</span><span><i class="dash" style="border-color:var(--older)"></i>Older (30–59)</span></div>
+        <div class="chart" id="c-sg"></div>
+        <div class="stat-row" id="c-sg-stats"></div>
+        <p class="verdict" id="c-sg-verdict"></p>
+      </div>
     </div>
+    <p class="mute" style="font-size:14px;padding:0 24px 18px;margin:0">Numbers for a single job are raw survey estimates (employment index, average before ChatGPT = 100) and jump around, especially for small jobs. The research tests all 127 jobs together. <a href="research/index.html">See the tested results.</a></p>
+  </article>
+</div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px 48px;align-items:start;margin-top:24px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.side p{margin:0 0 14px}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.drawzone{cursor:crosshair;touch-action:none}
+.hint{font-weight:700;fill:var(--mute);font-size:15px}
+.hand{animation:hand 2.2s ease-in-out infinite}
+@keyframes hand{0%{transform:translate(0,0)}50%{transform:translate(70px,26px)}100%{transform:translate(0,0)}}
+.result{border-left:6px solid var(--red);padding:12px 16px;background:var(--soft);margin-top:16px;display:none}
+.result.on{display:block;animation:pop .35s ease-out}
+.result .big{font-size:40px}
+.path-anim{transition:stroke-dashoffset 1.6s ease-out}
+</style>
+<section class="wrap block" id="draw" aria-labelledby="h-draw">
+  <p class="kicker">Game 1 · You draw it</p>
+  <h2 id="h-draw">What happened to young workers in India's most AI-exposed jobs?</h2>
+  <div class="two">
     <div>
-      <h3>Why it matters</h3>
-      <p>The US pattern has not, so far, appeared in India or Singapore. In India the most AI-exposed jobs are mostly in retail and small business, not IT. The Singapore result is a warning: comparisons that ignore earlier trends can blame AI for changes that started before it.</p>
+      <p class="mute" style="margin:0 0 6px">Employment of 20–29-year-olds in India's most AI-exposed fifth of jobs (average before ChatGPT = 100). <b style="color:var(--ink)">Drag across the shaded area to draw your guess</b>, then reveal.</p>
+      <div class="chart" id="draw-chart"></div>
+      <div class="scen" aria-label="Or pick a guess">
+        <span class="mute" style="align-self:center;font-size:15px">No mouse? Pick a guess:</span>
+        <button class="chip" type="button" data-scen="80">📉 Big crash</button>
+        <button class="chip" type="button" data-scen="91">↘ Small dip</button>
+        <button class="chip" type="button" data-scen="99">→ Flat</button>
+        <button class="chip" type="button" data-scen="108">↗ Rise</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn main" id="reveal" type="button" disabled>Reveal the real line</button><button class="btn" id="redraw" type="button">Start over</button></div>
+    </div>
+    <div class="side">
+      <p><b>Why this matters.</b> In the United States, young workers in the most AI-exposed jobs fell about <b>19%</b> behind less-exposed peers after ChatGPT (Stanford Digital Economy Lab). If the same thing were happening in India, this line would slide down after the red marker.</p>
+      <div class="result" id="draw-result" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
 <style>
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 40px}
-.cols h3{font-size:17px;margin:14px 0 4px}
-.cols p,.cols li{font-size:15px}
-.cols ul{padding-left:18px;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+#swarm circle{stroke:var(--bg);stroke-width:1.5;transition:opacity .25s}
+#swarm circle.hit{cursor:pointer}
+#swarm circle.dim{opacity:.12}
+#swarm circle.sel{stroke:var(--ink);stroke-width:3}
+.ann text{font-size:13px;font-weight:700;fill:var(--ink)}
+.ann line{stroke:var(--mute)}
 </style>
-<section class="wrap" id="method">
-  <h2>How it was done</h2>
-  <div class="cols">
+<section class="wrap block" id="map" aria-labelledby="h-map">
+  <p class="kicker">Explore · All 127 jobs</p>
+  <h2 id="h-map">India's jobs, from least to most exposed to AI</h2>
+  <p class="mute">Each bubble is a job. Further right means more AI exposure (ILO 2025 index); bigger means more workers aged 20–59. Hover to see a job, click to open it in the job checker.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter by type of work"></div>
+  <div class="legend" id="swarm-legend"></div>
+  <div class="chart" id="swarm"></div>
+  <p class="mute" style="font-size:15px" id="swarm-note"></p>
+</section>
+
+<style>
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.steps button{min-height:46px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);font-weight:700}
+.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.trap-text{min-height:7em}
+.trap-text .big{font-size:clamp(40px,5vw,56px)}
+.fade{transition:opacity .6s}
+</style>
+<section class="wrap block" id="singapore" aria-labelledby="h-sg">
+  <p class="kicker">Game 2 · The trend trap</p>
+  <h2 id="h-sg">Singapore: did ChatGPT really hit young workers?</h2>
+  <div class="steps" role="group" aria-label="Steps">
+    <button type="button" data-step="1" aria-pressed="true">Step 1: Before vs after</button>
+    <button type="button" data-step="2" aria-pressed="false">Step 2: Look further back</button>
+  </div>
+  <div class="two">
     <div>
-      <h3>Data</h3>
-      <p>India: Periodic Labour Force Survey unit-level data (MoSPI), July 2021 – December 2025, with official survey weights and 127 occupations. Singapore: Ministry of Manpower's Comprehensive Labour Force Survey, employed residents by occupation and age, 2015–2025, 8 occupation groups.</p>
-      <h3>AI exposure</h3>
-      <p>The ILO's 2025 global index of occupational exposure to generative AI, linked to Indian occupation codes and averaged for Singapore's occupation groups, on one common scale.</p>
+      <p class="mute" style="margin:0 0 6px;font-size:15px">How young workers (20–29) in more AI-exposed jobs did compared with older workers in the same jobs, relative to 2022 (% per 1 SD of exposure; bars are 95% confidence intervals).</p>
+      <div class="chart" id="trap"></div>
     </div>
-    <div>
-      <h3>Comparison</h3>
-      <p>A triple difference: young vs older workers, in more vs less exposed jobs, before vs after ChatGPT. Estimated with Poisson regression and fixed effects that absorb anything hitting a whole occupation or a whole age group. Quarter-by-quarter (India) and year-by-year (Singapore) checks test for earlier trends.</p>
-    </div>
-    <div>
-      <h3>Limits</h3>
-      <ul>
-        <li>India has only five quarters before ChatGPT with comparable occupation codes.</li>
-        <li>Singapore publishes only 8 broad occupation groups, once a year.</li>
-        <li>Exposure scores measure what AI could do, not what firms have adopted.</li>
-        <li>Effects may still appear later; this is evidence up to 2025.</li>
-      </ul>
-    </div>
+    <div class="side trap-text" id="trap-text" aria-live="polite"></div>
   </div>
 </section>
 
 <style>
-.citebox{background:var(--soft);padding:16px;font-size:15px;max-width:80ch;overflow-wrap:anywhere}
-.copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;margin-top:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.quiz{border:3px solid var(--ink);background:var(--card);padding:24px;max-width:780px;margin-top:22px}
+.qprog{display:flex;gap:6px;margin-bottom:16px}
+.qprog i{flex:1;height:6px;background:var(--rule)}
+.qprog i.done{background:var(--ink)}.qprog i.ok{background:var(--good)}.qprog i.no{background:var(--red)}
+.qq{font-size:clamp(20px,2.6vw,26px);font-weight:800;font-stretch:108%;line-height:1.2;margin:0 0 16px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:52px;padding:10px 16px;border:2px solid var(--rule);background:var(--bg);font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt[disabled]{cursor:default}
+.slider{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.slider input{flex:1;min-width:200px;accent-color:var(--red);height:36px}
+.slider output{font-size:30px;font-weight:800;min-width:4ch}
+.explain{margin:16px 0 0;padding:12px 14px;background:var(--soft);display:none}
+.explain.on{display:block;animation:pop .3s ease-out}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.final{text-align:center;padding:10px 0}
+.final .big{font-size:clamp(56px,10vw,96px)}
 </style>
-<section class="wrap" id="cite">
-  <h2>Paper and citation</h2>
-  <p>The working paper will be posted on SSRN. Until then, please cite the project as:</p>
-  <div class="citebox" id="cite-text">Agrawal, A. (2026). Has Generative AI Hit Young Workers in India and Singapore? Evidence from Labour Force Surveys. Working paper.</div>
-  <button class="copy" id="copy-btn" type="button">Copy citation</button>
-</section>
-
-<section class="wrap" id="code">
-  <h2>Code and data</h2>
-  <p>All analysis code, the AI-exposure scores, the Singapore data and the aggregate results are open in this project's <a id="repo-link" href="#code">GitHub repository</a>. India's unit-level survey data cannot be shared under MoSPI's terms; anyone can request it free from microdata.gov.in and rerun every step.</p>
-  <p class="mute" style="font-size:15px">Sources: MoSPI Periodic Labour Force Survey; Singapore Ministry of Manpower via data.gov.sg; Gmyrek et al. (2025), ILO Working Paper 140; arXiv:2606.13314 occupation crosswalk; Brynjolfsson, Chandar &amp; Chen, "Canaries in the Coal Mine", Stanford Digital Economy Lab.</p>
+<section class="wrap block" id="quiz" aria-labelledby="h-quiz">
+  <p class="kicker">Game 3 · Quiz</p>
+  <h2 id="h-quiz">Think you know AI and jobs? Six questions.</h2>
+  <div class="quiz" id="quiz-box" aria-live="polite"></div>
 </section>
 
 <style>
-footer{padding:24px 0 48px;font-size:14px;border-top:1px solid var(--rule)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:24px}
+.door{display:block;border:2px solid var(--ink);padding:20px;text-decoration:none;background:var(--card);min-height:170px;position:relative}
+.door:hover{background:var(--soft)}
+.door h3{font-size:22px;margin:0 0 8px}
+.door p{margin:0;font-size:15px}
+.door .arrow{position:absolute;right:18px;bottom:14px;font-size:22px;font-weight:800}
+.door.main{background:var(--ink);color:var(--bg)}
+.door.main:hover{background:color-mix(in srgb,var(--ink) 88%,var(--red))}
+.door[aria-disabled=true]{opacity:.55;pointer-events:none}
+footer{border-top:1px solid var(--rule);padding:24px 0 48px;font-size:14px}
+footer p{max-width:90ch;margin:0 0 8px}
 </style>
-<footer class="wrap mute">Independent student research by Aarush Agrawal, 2026. Only aggregate estimates are published. Analysis code was written with help from Claude (Anthropic); the findings and the paper are the author's.</footer>
+<section class="wrap block" id="research" aria-labelledby="h-res">
+  <p class="kicker">Main research</p>
+  <h2 id="h-res">Want the evidence behind the games?</h2>
+  <p>Everything on this page comes from an independent research project comparing young (20–29) and older (30–59) workers, in more and less AI-exposed jobs, before and after ChatGPT. Main results: India <b id="r-in"></b> (not statistically clear), Singapore <b id="r-sg"></b> after allowing for its earlier trend, United States <b style="color:var(--red)">−19%</b>.</p>
+  <div class="doors">
+    <a class="door main" href="research/index.html"><h3>Research overview</h3><p>Question, data, method, findings and how to cite.</p><span class="arrow">→</span></a>
+    <a class="door" href="research/dashboard.html"><h3>Research dashboard</h3><p>Event studies, 15 robustness checks and the full job explorer.</p><span class="arrow">→</span></a>
+    <a class="door" id="code-door" href="research/index.html#code"><h3>Code and data</h3><p>Open analysis code, AI-exposure scores and Singapore data on GitHub.</p><span class="arrow">→</span></a>
+    <a class="door" href="research/index.html#cite" aria-disabled="true"><h3>Working paper</h3><p>Coming soon on SSRN.</p><span class="arrow">→</span></a>
+  </div>
+</section>
 
+<footer class="wrap mute">
+  <p><b style="color:var(--ink)">Independent student research by Aarush Agrawal, 2026.</b> Only aggregate estimates are published; job-level numbers with fewer than 10 survey responses are hidden.</p>
+  <p>Data: India Periodic Labour Force Survey 2021–2024 (MoSPI, microdata.gov.in); Singapore Ministry of Manpower, employed residents by occupation, age and sex, via data.gov.sg (Singapore Open Data Licence); AI exposure from Gmyrek et al. (2025), ILO Working Paper 140, linked to Indian occupation codes with the arXiv:2606.13314 crosswalk; US benchmark from Brynjolfsson, Chandar &amp; Chen, "Canaries in the Coal Mine", Stanford Digital Economy Lab.</p>
+  <p>Analysis code and this site were built with help from Claude (Anthropic); the research questions, interpretation and paper are the author's.</p>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="data/explore_data.js"></script>
 <script>
 {
-  // Link to the GitHub repository when the site runs on GitHub Pages.
-  const h = location.hostname, parts = location.pathname.split('/').filter(Boolean);
-  if (h.endsWith('.github.io')) {
-    const user = h.replace('.github.io', ''), repo = parts[0] && !parts[0].includes('.') ? parts[0] : h;
-    const url = `https://github.com/${user}/${repo}`;
-    for (const id of ['repo-link', 'code-link', 'nav-code']) document.getElementById(id).href = url;
+const E = window.EXPLORE;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const S = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const signed = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d) + '%';
+const mean = a => { const b = a.filter(v => v != null); return b.length ? b.reduce((s, v) => s + v, 0) / b.length : null; };
+const people = th => th >= 1000 ? (th / 1000).toFixed(th >= 10000 ? 0 : 1) + ' million' : Math.round(th) + ' thousand';
+const GRADS = ['Not Exposed', 'Minimal Exposure', 'Gradient 1', 'Gradient 2', 'Gradient 3', 'Gradient 4'];
+const GNAME = {'Not Exposed': 'Not exposed', 'Minimal Exposure': 'Minimal', 'Gradient 1': 'Low', 'Gradient 2': 'Moderate', 'Gradient 3': 'High', 'Gradient 4': 'Highest'};
+const GTEXT = {
+  'Not Exposed': 'Generative AI can do very little of this job. Hands, eyes and presence still rule.',
+  'Minimal Exposure': 'Only a small part of this job is the kind of work generative AI does well.',
+  'Gradient 1': 'Some tasks could be done by AI, but most of the job still needs a person.',
+  'Gradient 2': 'A fair share of tasks could be done or sped up by AI.',
+  'Gradient 3': 'Many tasks are the kind of text, number and admin work AI is good at.',
+  'Gradient 4': 'Top tier: much of this job is work generative AI can already do.'};
+const gcol = g => `var(--g${Math.max(0, GRADS.indexOf(g))})`;
+const MAJOR = {1: 'Managers', 2: 'Professionals', 3: 'Technicians', 4: 'Clerks', 5: 'Service & sales', 6: 'Farming', 7: 'Crafts & trades', 8: 'Machine operators', 9: 'Labourers & helpers'};
+const Q = E.quarters, PRE = Q.filter(q => q <= E.pre_end), POST = Q.filter(q => q >= E.post_start);
+const qLab = q => q.replace('Q', ' Q');
+const occ = E.occupations, byCode = Object.fromEntries(occ.map(o => [o.code, o]));
+const H = E.headline;
+
+/* ---------- tooltip ---------- */
+const tip = $('#tip');
+function showTip(html, x, y) { tip.innerHTML = html; tip.style.display = 'block'; const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 14, top = y - h - 10; if (left + w > innerWidth + scrollX - 8) left = x - w - 14; if (top < scrollY + 60) top = y + 16;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px'; }
+const hideTip = () => tip.style.display = 'none';
+
+/* ---------- generic small line chart ---------- */
+function lineChart(el, {labels, series, marker, yfmt = v => v.toFixed(0), height = 210, tipTitle = l => l}) {
+  el.innerHTML = '';
+  const W = Math.max(260, el.clientWidth), m = {t: 14, r: 12, b: 26, l: 34}, w = W - m.l - m.r, h = height - m.t - m.b;
+  const vals = series.flatMap(s => s.values).filter(v => v != null);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max(4, (hi - lo) * .12); lo = Math.floor((lo - pad) / 10) * 10; hi = Math.ceil((hi + pad) / 10) * 10;
+  const x = i => m.l + (labels.length === 1 ? w / 2 : i * w / (labels.length - 1)), y = v => m.t + h - (v - lo) / (hi - lo) * h;
+  const svg = S('svg', {viewBox: `0 0 ${W} ${height}`, height, role: 'img', 'aria-label': series.map(s => s.label).join(' and ') + ' over time'}, el);
+  const ax = S('g', {class: 'axis'}, svg), step = (hi - lo) > 60 ? 20 : 10;
+  for (let v = lo; v <= hi; v += step) { S('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), 'stroke-dasharray': v === 100 ? '' : '2 4'}, ax); S('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end'}, ax).textContent = yfmt(v); }
+  const every = Math.ceil(labels.length / Math.max(2, Math.floor(w / 70)));
+  const last = labels.length - 1; labels.forEach((l, i) => { if ((i % every === 0 && (i === last || x(last) - x(i) > 62)) || i === last) S('text', {x: x(i), y: height - 6, 'text-anchor': i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'}, ax).textContent = l; });
+  if (marker != null) { const mx = x(marker); S('line', {x1: mx, x2: mx, y1: m.t - 4, y2: m.t + h, stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3'}, svg);
+    const t = S('text', {x: mx + 4, y: m.t + 6, fill: 'var(--red)', 'font-size': 12, 'font-weight': 700}, svg); t.textContent = 'ChatGPT'; }
+  for (const s of series) {
+    let d = '', pen = false; s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1); pen = true; });
+    S('path', {d, fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-dasharray': s.dash ? '6 4' : '', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
   }
-  const btn = document.getElementById('copy-btn');
-  btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(document.getElementById('cite-text').textContent); btn.textContent = 'Copied'; }
-    catch (e) { btn.textContent = 'Select the text above to copy'; }
-  });
+  const cross = S('line', {y1: m.t, y2: m.t + h, stroke: 'var(--mute)', 'stroke-width': 1, opacity: 0}, svg);
+  const dots = series.map(s => S('circle', {r: 4.5, fill: s.color, stroke: 'var(--bg)', 'stroke-width': 2, opacity: 0}, svg));
+  const hit = S('rect', {x: m.l, y: m.t, width: w, height: h, fill: 'transparent'}, svg);
+  const move = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(labels.length - 1, Math.round((px - m.l) / (w / (labels.length - 1)))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 1);
+    series.forEach((s, k) => { const v = s.values[i]; dots[k].setAttribute('opacity', v == null ? 0 : 1); if (v != null) { dots[k].setAttribute('cx', x(i)); dots[k].setAttribute('cy', y(v)); } });
+    showTip(`<b>${tipTitle(labels[i])}</b><br>` + series.map(s => `${s.label}: ${s.values[i] == null ? 'hidden (too few responses)' : yfmt(s.values[i])}`).join('<br>'), ev.pageX, ev.pageY); };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('opacity', 0)); hideTip(); });
+}
+
+/* ---------- job checker ---------- */
+const ALIAS = {programmer: '251', coder: '251', developer: '251', 'it ': '251', 'data entry': '413', typist: '413', accountant: '241', doctor: '221',
+  nurse: '222', lawyer: '261', engineer: '214', designer: '216', journalist: '264', writer: '264', 'call centre': '422', 'call center': '422',
+  chef: '512', farmer: '611', driver: '832', shopkeeper: '522', teacher: '233', professor: '231', clerk: '411'};
+const POPULAR = [['251', 'Software developers'], ['522', 'Shop salespersons'], ['241', 'Accountants & finance'], ['233', 'Teachers'],
+  ['413', 'Data entry & typists'], ['221', 'Doctors'], ['611', 'Farmers'], ['832', 'Drivers']].filter(([c]) => byCode[c]);
+const input = $('#q'), list = $('#q-list');
+let matches = [], active = -1;
+function search(term) {
+  term = term.trim().toLowerCase(); if (!term) return [];
+  const hits = occ.filter(o => o.label.toLowerCase().includes(term));
+  for (const [k, c] of Object.entries(ALIAS)) if ((k.trim().startsWith(term) || term.includes(k.trim())) && byCode[c] && !hits.includes(byCode[c])) hits.unshift(byCode[c]);
+  return hits.slice(0, 12);
+}
+function renderList() {
+  list.innerHTML = ''; matches.forEach((o, i) => { const li = document.createElement('li'); li.id = 'opt-' + o.code; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === active);
+    li.innerHTML = `<span>${o.label}</span><small>${GNAME[o.grad]} exposure</small>`; li.addEventListener('mousedown', e => { e.preventDefault(); pick(o.code); }); list.appendChild(li); });
+  if (!matches.length && input.value.trim()) { const li = document.createElement('li'); li.innerHTML = '<span class="mute">No match. Try a broader word, like “sales” or “teacher”.</span>'; list.appendChild(li); }
+  const open = !!input.value.trim(); list.hidden = !open; input.setAttribute('aria-expanded', open);
+  input.setAttribute('aria-activedescendant', active >= 0 && matches[active] ? 'opt-' + matches[active].code : '');
+}
+input.addEventListener('input', () => { matches = search(input.value); active = matches.length ? 0 : -1; renderList(); });
+input.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { active = Math.min(matches.length - 1, active + 1); renderList(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { active = Math.max(0, active - 1); renderList(); e.preventDefault(); }
+  else if (e.key === 'Enter' && matches[active]) { pick(matches[active].code); e.preventDefault(); }
+  else if (e.key === 'Escape') { list.hidden = true; input.setAttribute('aria-expanded', false); }
+});
+input.addEventListener('blur', () => setTimeout(() => { list.hidden = true; input.setAttribute('aria-expanded', false); }, 120));
+for (const [c, name] of POPULAR) { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = name; b.onclick = () => pick(c); $('#popular').appendChild(b); }
+$('#surprise').onclick = () => { const pool = occ.filter(o => o.size > 300); pick(pool[Math.floor(Math.random() * pool.length)].code); };
+
+function drawGauge(o) {
+  const g = $('#gauge'); [...g.querySelectorAll(':not(desc)')].forEach(n => n.remove());
+  const cx = 130, cy = 130, r = 104, MAX = .75, ang = v => Math.PI * (1 - Math.min(v, MAX) / MAX);
+  const pt = (a, rr) => [cx + rr * Math.cos(a), cy - rr * Math.sin(a)];
+  const arc = (v0, v1, col, wdt) => { const [x0, y0] = pt(ang(v0), r), [x1, y1] = pt(ang(v1), r); S('path', {d: `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`, fill: 'none', stroke: col, 'stroke-width': wdt, 'stroke-linecap': 'butt'}, g); };
+  arc(0, MAX, 'var(--soft)', 22);
+  arc(0, o.ilo, gcol(o.grad), 22);
+  for (const v of [0, .25, .5, .75]) { const [tx, ty] = pt(ang(v), r + 20); S('text', {x: tx, y: ty + 4, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--mute)'}, g).textContent = v.toFixed(2); }
+  const nd = S('g', {class: 'needle'}, g); const [nx, ny] = pt(Math.PI, 46);
+  S('line', {x1: cx, y1: cy, x2: nx, y2: ny, stroke: 'var(--ink)', 'stroke-width': 4, 'stroke-linecap': 'round'}, nd); S('circle', {cx, cy, r: 8, fill: 'var(--ink)'}, g);
+  S('text', {x: cx, y: cy - 52, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: 'var(--ink)'}, g).textContent = o.ilo.toFixed(2);
+  $('#g-desc').textContent = `AI exposure score ${o.ilo.toFixed(2)} on a 0 to 0.75 scale`;
+  const deg = 180 * Math.min(o.ilo, MAX) / MAX;
+  nd.style.transform = 'rotate(0deg)'; requestAnimationFrame(() => requestAnimationFrame(() => nd.style.transform = `rotate(${deg}deg)`));
+}
+function indexSeries(vals, baseIdx) { const base = mean(baseIdx.map(i => vals[i])); return base ? vals.map(v => v == null ? null : 100 * v / base) : null; }
+
+function pick(code, scroll = true) {
+  const o = byCode[code]; if (!o) return;
+  input.value = o.label; list.hidden = true; input.setAttribute('aria-expanded', false);
+  history.replaceState(null, '', '#job=' + code);
+  const card = $('#card'); card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
+  $('#c-title').textContent = o.label;
+  $('#c-kicker').textContent = MAJOR[o.major] ? 'Your job · ' + MAJOR[o.major] : 'Your job';
+  drawGauge(o);
+  const cat = $('#c-cat'); cat.textContent = GNAME[o.grad] + ' exposure'; cat.style.background = gcol(o.grad);
+  const p = o.pct_workers_less_exposed;
+  $('#c-pct').innerHTML = p >= 99 ? 'More exposed than <span style="color:var(--red)">99%+</span>' : p <= 0 ? 'Among the <span style="color:var(--older)">least</span> exposed' : `More exposed than <span style="color:${p >= 50 ? 'var(--red)' : 'var(--older)'}">${p}%</span>`;
+  $('#c-pct').insertAdjacentHTML('beforeend', '<div style="font-size:15px;font-weight:400;font-stretch:100%;margin-top:6px" class="mute">of India\'s workers aged 20–59</div>');
+  $('#c-verdict').textContent = GTEXT[o.grad] || '';
+  renderIndia(o); renderSingapore(o);
+  if (scroll) card.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+}
+const preIdx = PRE.map(q => Q.indexOf(q)), postIdx = POST.map(q => Q.indexOf(q));
+function change(vals, pi, qi) { const a = mean(pi.map(i => vals[i])), b = mean(qi.map(i => vals[i])); return a && b ? 100 * (b / a - 1) : null; }
+function verdictFor(cy, co) {
+  if (cy == null || co == null) return '';
+  const gap = cy - co;
+  if (gap <= -10) return `Young workers did ${Math.abs(gap).toFixed(0)} points worse than older ones here. Before blaming AI: single-job survey numbers are noisy, and many such gaps also appear in jobs AI cannot touch.`;
+  if (gap >= 10) return `Young workers actually did ${gap.toFixed(0)} points better than older ones here. No sign that AI pushed them out.`;
+  return 'Young and older workers moved roughly together. No sign of AI pushing young people out.';
+}
+function renderIndia(o) {
+  const el = $('#c-in'), okPre = preIdx.filter(i => o.young[i] != null && o.older[i] != null).length, okPost = postIdx.filter(i => o.young[i] != null && o.older[i] != null).length;
+  $('#c-in-sub').textContent = `About ${people(mean(o.young) || 0)} young and ${people(mean(o.older) || 0)} older workers, July 2021 to June 2024.`;
+  if (okPre < 3 || okPost < 3) { el.innerHTML = '<p class="nodata">Too few survey responses in this job to show a reliable trend. Small jobs are hidden to protect respondents and avoid noise.</p>'; $('#c-in-stats').innerHTML = ''; $('#c-in-verdict').textContent = ''; return; }
+  const ys = indexSeries(o.young, preIdx), os = indexSeries(o.older, preIdx);
+  lineChart(el, {labels: Q.map(qLab), marker: Q.indexOf('2022Q4'), series: [{label: 'Young (20–29)', color: 'var(--young)', values: ys}, {label: 'Older (30–59)', color: 'var(--older)', dash: true, values: os}]});
+  const cy = change(o.young, preIdx, postIdx), co = change(o.older, preIdx, postIdx);
+  $('#c-in-stats').innerHTML = `<span>Young after vs before<br><b style="color:var(--young)">${signed(cy, 0)}</b></span><span>Older<br><b style="color:var(--older)">${signed(co, 0)}</b></span>`;
+  $('#c-in-verdict').textContent = verdictFor(cy, co);
+}
+function renderSingapore(o) {
+  const g = E.singapore.find(s => s.major === o.major), el = $('#c-sg');
+  if (!g) { $('#c-sg-sub').textContent = ''; el.innerHTML = `<p class="nodata">Singapore's open data has no matching group for ${o.major === 6 ? 'farming jobs (very few residents work in them)' : 'this job'}.</p>`; $('#c-sg-stats').innerHTML = ''; $('#c-sg-verdict').textContent = ''; return; }
+  const yrs = g.years, bi = yrs.map((y, i) => y >= 2019 && y <= 2022 ? i : -1).filter(i => i >= 0), pi = yrs.map((y, i) => y >= 2023 ? i : -1).filter(i => i >= 0);
+  $('#c-sg-sub').textContent = `Group: ${g.name} (exposure ${g.ilo.toFixed(2)}). Index, 2019–2022 average = 100, June each year.`;
+  lineChart(el, {labels: yrs.map(String), marker: yrs.indexOf(2022) + .5, series: [{label: 'Young (20–29)', color: 'var(--young)', values: indexSeries(g.young, bi)}, {label: 'Older (30–59)', color: 'var(--older)', dash: true, values: indexSeries(g.older, bi)}]});
+  const cy = change(g.young, bi, pi), co = change(g.older, bi, pi);
+  $('#c-sg-stats').innerHTML = `<span>Young 2023–25 vs 2019–22<br><b style="color:var(--young)">${signed(cy, 0)}</b></span><span>Older<br><b style="color:var(--older)">${signed(co, 0)}</b></span>`;
+  const y15 = 100 * (g.young[yrs.indexOf(2022)] / g.young[0] - 1);
+  $('#c-sg-verdict').textContent = verdictFor(cy, co) + (y15 < -15 ? ` Note: young workers here were already ${Math.abs(y15).toFixed(0)}% fewer in 2022 than in 2015, before ChatGPT.` : '');
+}
+$('#c-share').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copied ✓'; } catch { b.textContent = 'Copy the address bar'; } setTimeout(() => b.textContent = 'Copy link to this job', 2200); };
+
+/* ---------- draw it ---------- */
+const DY = E.india_trends.young_5, DO = E.india_trends.older_5, firstDraw = Q.indexOf(E.pre_end) + 1;
+let guess = Array(Q.length).fill(null), revealed = false, drawState;
+function renderDraw() {
+  const el = $('#draw-chart'); el.innerHTML = '';
+  const W = Math.max(300, el.clientWidth), Hh = 330, m = {t: 20, r: W < 560 ? 58 : 92, b: 30, l: 40}, w = W - m.l - m.r, h = Hh - m.t - m.b, lo = 70, hi = 130;
+  const x = i => m.l + i * w / (Q.length - 1), y = v => m.t + h - (v - lo) / (hi - lo) * h, inv = py => lo + (m.t + h - py) / h * (hi - lo);
+  const svg = S('svg', {viewBox: `0 0 ${W} ${Hh}`, height: Hh, class: 'drawzone', role: 'img', 'aria-label': 'Drawing chart: employment index of young workers in the most AI-exposed jobs. Draw your guess for the quarters after ChatGPT.'}, el);
+  const ax = S('g', {class: 'axis'}, svg);
+  for (let v = lo; v <= hi; v += 10) { S('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), 'stroke-dasharray': v === 100 ? '' : '2 4'}, ax); S('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end'}, ax).textContent = v; }
+  const every = W < 560 ? 2 : 1;
+  Q.forEach((q, i) => { if (i % every === 0) S('text', {x: x(i), y: Hh - 8, 'text-anchor': 'middle'}, ax).textContent = W < 560 ? q.slice(2) : qLab(q); });
+  S('rect', {x: x(firstDraw - 1), y: m.t, width: x(Q.length - 1) - x(firstDraw - 1), height: h, fill: 'var(--soft)'}, svg);
+  const mx = (x(firstDraw - 1) + x(firstDraw)) / 2; S('line', {x1: mx, x2: mx, y1: m.t - 6, y2: m.t + h, stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3'}, svg);
+  S('text', {x: mx + 5, y: m.t + 4, fill: 'var(--red)', 'font-size': 12, 'font-weight': 700}, svg).textContent = 'ChatGPT launched';
+  const line = (vals, from, to) => { let d = ''; for (let i = from; i <= to; i++) if (vals[i] != null) d += (d ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(vals[i]).toFixed(1); return d; };
+  S('path', {d: line(DY, 0, firstDraw - 1), fill: 'none', stroke: 'var(--young)', 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+  for (let i = 0; i < firstDraw; i++) S('circle', {cx: x(i), cy: y(DY[i]), r: 4, fill: 'var(--young)', stroke: 'var(--bg)', 'stroke-width': 2}, svg);
+  const gp = S('path', {fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round'}, svg);
+  const gdots = S('g', {}, svg), glab = S('text', {'font-size': 13, 'font-weight': 700, fill: 'var(--ink)'}, svg);
+  const hint = S('g', {}, svg);
+  if (!guess.some(v => v != null) && !revealed) {
+    const hx = x(firstDraw) + 10, hy = y(98);
+    S('text', {x: (x(firstDraw) + x(Q.length - 1)) / 2, y: y(118), 'text-anchor': 'middle', class: 'hint'}, hint).textContent = 'Draw your guess here';
+    const hd = S('g', {class: reduce ? '' : 'hand'}, hint); S('text', {x: hx, y: hy, 'font-size': 30}, hd).textContent = '👆';
+  }
+  const ap = S('path', {fill: 'none', stroke: 'var(--young)', 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+  const op = S('path', {fill: 'none', stroke: 'var(--older)', 'stroke-width': 2.5, 'stroke-dasharray': '6 4', opacity: 0}, svg);
+  const alab = S('text', {'font-size': 13, 'font-weight': 700, fill: 'var(--ink)'}, svg), olab = S('text', {'font-size': 13, 'font-weight': 700, fill: 'var(--ink)'}, svg);
+  function drawGuess() {
+    const vals = guess.slice(); vals[firstDraw - 1] = DY[firstDraw - 1];
+    let last = firstDraw - 1; for (let i = firstDraw; i < Q.length && vals[i] != null; i++) last = i;
+    gp.setAttribute('d', last >= firstDraw ? line(vals, firstDraw - 1, last) : '');
+    gdots.innerHTML = ''; for (let i = firstDraw; i <= last; i++) S('circle', {cx: x(i), cy: y(vals[i]), r: 3.5, fill: 'var(--ink)'}, gdots);
+    if (last === Q.length - 1) { glab.setAttribute('x', x(last) + 8); glab.setAttribute('y', y(vals[last]) + 4); glab.textContent = W < 560 ? 'You' : 'Your guess'; } else glab.textContent = '';
+    $('#reveal').disabled = revealed || last < Q.length - 1;
+  }
+  function showActual(animate) {
+    hint.innerHTML = '';
+    ap.setAttribute('d', line(DY, firstDraw - 1, Q.length - 1)); op.setAttribute('d', line(DO, 0, Q.length - 1));
+    if (animate && !reduce) { const L = ap.getTotalLength(); ap.style.strokeDasharray = L; ap.style.strokeDashoffset = L; ap.getBoundingClientRect(); ap.classList.add('path-anim'); ap.style.strokeDashoffset = 0; }
+    setTimeout(() => op.setAttribute('opacity', .9), animate && !reduce ? 1300 : 0);
+    const ly = y(DY[Q.length - 1]), lo2 = y(DO[Q.length - 1]), sep = Math.abs(ly - lo2) < 16 ? (ly < lo2 ? -8 : 8) : 0;
+    alab.setAttribute('x', x(Q.length - 1) + 8); alab.setAttribute('y', ly + 4 + sep); alab.textContent = 'Young';
+    olab.setAttribute('x', x(Q.length - 1) + 8); olab.setAttribute('y', lo2 + 4 - sep); olab.textContent = 'Older';
+    const gy = y(guess[Q.length - 1]); if (Math.abs(gy - ly) < 16 || Math.abs(gy - lo2) < 16) glab.setAttribute('y', Math.min(gy, ly, lo2) - 12);
+  }
+  drawGuess(); if (revealed) showActual(false);
+  let down = false;
+  const at = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * Hh / r.height;
+    const i = Math.round((px - m.l) / (w / (Q.length - 1))); return [i, Math.max(lo + 1, Math.min(hi - 1, inv(py)))]; };
+  let prev = null;
+  const paint = ev => { if (revealed) return; const [i, v] = at(ev); if (i < firstDraw || i >= Q.length) return;
+    if (prev && Math.abs(prev[0] - i) > 1) { const [pi, pv] = prev, s = Math.sign(i - pi); for (let k = pi + s; k !== i; k += s) guess[k] = pv + (v - pv) * (k - pi) / (i - pi); }
+    guess[i] = v; for (let k = firstDraw; k < i; k++) if (guess[k] == null) guess[k] = (k === firstDraw ? DY[firstDraw - 1] : guess[k - 1]);
+    prev = [i, v]; hint.innerHTML = ''; drawGuess(); };
+  svg.addEventListener('pointerdown', ev => { if (revealed) return; down = true; prev = null; svg.setPointerCapture(ev.pointerId); paint(ev); });
+  svg.addEventListener('pointermove', ev => { if (down) paint(ev); });
+  svg.addEventListener('pointerup', () => { down = false; prev = null; });
+  drawState = {showActual};
+}
+$$('[data-scen]').forEach(b => b.onclick = () => { if (revealed) return; const end = +b.dataset.scen, start = DY[firstDraw - 1];
+  for (let i = firstDraw; i < Q.length; i++) guess[i] = start + (end - start) * (i - firstDraw + 1) / (Q.length - firstDraw); renderDraw(); });
+$('#reveal').onclick = () => {
+  revealed = true; $('#reveal').disabled = true; drawState.showActual(true);
+  const errs = []; for (let i = firstDraw; i < Q.length; i++) errs.push(Math.abs(guess[i] - DY[i])); const mae = mean(errs);
+  const gEnd = guess[Q.length - 1], aEnd = DY[Q.length - 1], postAvg = mean(postIdx.map(i => DY[i]));
+  const title = mae < 3 ? '🎯 Bullseye!' : mae < 6 ? '👏 Very close' : gEnd < aEnd - 6 ? '😮 Expected a crash?' : gEnd > aEnd + 6 ? '📈 Too optimistic' : 'Not bad';
+  $('#draw-result').innerHTML = `<div class="big">${title}</div><p>Your line was off by <b>${mae.toFixed(1)} points</b> on average.</p>
+    <p>The real line: young workers in India's most AI-exposed jobs averaged <b>${postAvg.toFixed(0)}</b> after ChatGPT, about where they were before (100), and ended mid-2024 at <b>${aEnd.toFixed(0)}</b>. Older workers in the same jobs ended at ${DO[Q.length - 1].toFixed(0)}.</p>
+    <p><b>So far, no US-style drop in India.</b> The tested estimate across all jobs is ${signed(H.india.pct_effect)} per 1 SD of exposure (95% CI ${signed(H.india.ci_low_pct)} to ${signed(H.india.ci_high_pct)}), too small to tell apart from zero.</p>`;
+  $('#draw-result').classList.add('on');
+};
+$('#redraw').onclick = () => { guess = Array(Q.length).fill(null); revealed = false; $('#draw-result').classList.remove('on'); renderDraw(); };
+
+/* ---------- job map (beeswarm) ---------- */
+let filt = 0, selCode = null;
+const fwrap = $('#filters');
+[[0, 'All jobs'], ...Object.entries(MAJOR).filter(([k]) => occ.some(o => o.major == k)).map(([k, v]) => [+k, v])].forEach(([k, v]) => {
+  const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = v; b.setAttribute('aria-pressed', k === filt);
+  b.onclick = () => { filt = k; $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); applyFilter(); }; fwrap.appendChild(b); });
+$('#swarm-legend').innerHTML = GRADS.map(g => `<span><b style="background:${gcol(g)}"></b>${GNAME[g]}</span>`).join('') + '<span class="mute">· ILO exposure level</span>';
+function applyFilter() { $$('#swarm circle.hit').forEach(c => c.classList.toggle('dim', filt !== 0 && +c.dataset.major !== filt)); }
+function renderSwarm() {
+  const el = $('#swarm'); el.innerHTML = '';
+  const W = Math.max(320, el.clientWidth), m = {l: 12, r: 12}, w = W - m.l - m.r, lo = .05, hi = .72;
+  const x = v => m.l + (v - lo) / (hi - lo) * w, maxS = Math.max(...occ.map(o => o.size)), rmax = W < 600 ? 16 : 30;
+  const nodes = occ.map(o => ({o, x: x(o.ilo), r: 2.5 + (rmax - 2.5) * Math.sqrt(o.size / maxS)})).sort((a, b) => b.r - a.r);
+  const placed = [];
+  for (const n of nodes) { let best = null;
+    for (let k = 0; k < 400 && best == null; k++) { const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2; if (placed.every(p => (p.x - n.x) ** 2 + (p.y - off) ** 2 >= (p.r + n.r + 1.2) ** 2)) best = off; }
+    n.y = best ?? 0; placed.push(n); }
+  const lab = {'611': 'Farmers', '522': 'Shop salespersons', '251': 'Software developers', '413': 'Keyboard operators'};
+  const labs = placed.filter(n => lab[n.o.code]).sort((a, b) => a.x - b.x), rowEnd = [];
+  for (const n of labs) { const tw = lab[n.o.code].length * 7.2 + 10; n.anchor = n.x > W - tw / 2 - 4 ? 'end' : n.x < tw / 2 + 4 ? 'start' : 'middle';
+    n.l0 = n.anchor === 'end' ? n.x - tw : n.anchor === 'start' ? n.x : n.x - tw / 2; let r = 0; while (rowEnd[r] != null && rowEnd[r] > n.l0) r++; rowEnd[r] = n.l0 + tw; n.row = r; }
+  const rows = Math.max(1, rowEnd.length);
+  const ext = Math.max(...placed.map(n => Math.abs(n.y) + n.r)), top = 28 + rows * 17, Hh = 2 * ext + top + 58, cy = top + ext;
+  const svg = S('svg', {viewBox: `0 0 ${W} ${Hh}`, height: Hh, role: 'img', 'aria-label': 'Bubble chart of 127 Indian jobs by AI exposure; use the job search above to open any job.'}, el);
+  const ax = S('g', {class: 'axis'}, svg);
+  for (const v of [.1, .2, .3, .4, .5, .6, .7]) { S('line', {x1: x(v), x2: x(v), y1: top - 6, y2: Hh - 36, 'stroke-dasharray': '2 4'}, ax); S('text', {x: x(v), y: Hh - 20, 'text-anchor': 'middle'}, ax).textContent = v.toFixed(1); }
+  S('text', {x: m.l, y: Hh - 2, 'font-weight': 700}, ax).textContent = '← less exposed'; S('text', {x: W - m.r, y: Hh - 2, 'text-anchor': 'end', 'font-weight': 700}, ax).textContent = 'more exposed →';
+  const ann = S('g', {class: 'ann'}, svg);
+  for (const n of placed) {
+    const c = S('circle', {cx: n.x, cy: cy + n.y, r: n.r, fill: gcol(n.o.grad), class: 'hit' + (n.o.code === selCode ? ' sel' : ''), 'data-major': n.o.major, 'data-code': n.o.code}, svg);
+    c.addEventListener('pointermove', ev => showTip(`<b>${n.o.label}</b><br>Exposure ${n.o.ilo.toFixed(2)} · ${GNAME[n.o.grad]}<br>${n.o.size ? 'About ' + people(n.o.size) + ' workers aged 20–59' : 'Small job'}<br><i>Click to open</i>`, ev.pageX, ev.pageY));
+    c.addEventListener('pointerleave', hideTip);
+    c.addEventListener('click', () => { selCode = n.o.code; hideTip(); pick(n.o.code); $$('#swarm circle').forEach(k => k.classList.toggle('sel', k.dataset.code === selCode)); });
+    if (lab[n.o.code]) { const ly = 16 + n.row * 17;
+      S('line', {x1: n.x, x2: n.x, y1: cy + n.y - n.r, y2: ly + 4}, ann);
+      S('text', {x: n.x, y: ly, 'text-anchor': n.anchor}, ann).textContent = lab[n.o.code]; }
+  }
+  applyFilter();
+  const top5 = occ.filter(o => o.pct_workers_less_exposed >= 80).sort((a, b) => b.size - a.size).slice(0, 2);
+  $('#swarm-note').textContent = `Surprise: by headcount, India's most AI-exposed fifth of jobs is led by ${top5.map(o => o.label.toLowerCase()).join(' and ')}${top5.some(o => o.code === '112') ? ' (many of them owners of small businesses)' : ''}, not software or office jobs.`;
+}
+
+/* ---------- Singapore trend trap ---------- */
+let step = 1;
+const SE = E.sg_event.map(r => ({yr: +r.quarter, ...r}));
+function renderTrap() {
+  const el = $('#trap'); el.innerHTML = '';
+  const W = Math.max(300, el.clientWidth), Hh = 330, m = {t: 18, r: 16, b: 30, l: 44}, w = W - m.l - m.r, h = Hh - m.t - m.b, lo = -20, hi = 40;
+  const yrs = SE.map(r => r.yr), x = yr => m.l + (yr - yrs[0]) / (yrs.at(-1) - yrs[0]) * w, y = v => m.t + h - (v - lo) / (hi - lo) * h;
+  const svg = S('svg', {viewBox: `0 0 ${W} ${Hh}`, height: Hh, role: 'img', 'aria-label': 'Singapore event study, 2015 to 2025'}, el);
+  const ax = S('g', {class: 'axis'}, svg);
+  for (let v = lo; v <= hi; v += 10) { S('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), 'stroke-dasharray': v === 0 ? '' : '2 4', 'stroke-width': v === 0 ? 1.5 : 1}, ax); S('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end'}, ax).textContent = (v > 0 ? '+' : '') + v + '%'; }
+  yrs.forEach((yr, i) => { if (W > 520 || i % 2 === 0) S('text', {x: x(yr), y: Hh - 8, 'text-anchor': 'middle'}, ax).textContent = yr; });
+  const mx = x(2022.5); S('line', {x1: mx, x2: mx, y1: m.t, y2: m.t + h, stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3'}, svg);
+  S('text', {x: mx + 4, y: m.t + 10, fill: 'var(--red)', 'font-size': 12, 'font-weight': 700}, svg).textContent = 'ChatGPT';
+  const pre = SE.filter(r => r.yr <= 2022), post = SE.filter(r => r.yr >= 2023), preM = mean(pre.map(r => r.pct)), postM = mean(post.map(r => r.pct));
+  const n = pre.length, xb = mean(pre.map(r => r.yr)), yb = preM, slope = pre.reduce((s, r) => s + (r.yr - xb) * (r.pct - yb), 0) / pre.reduce((s, r) => s + (r.yr - xb) ** 2, 0), fit = yr => yb + slope * (yr - xb);
+  const g1 = S('g', {class: 'fade', opacity: step === 1 ? 1 : 0}, svg), g2 = S('g', {class: 'fade', opacity: step === 2 ? 1 : 0}, svg);
+  S('line', {x1: x(2015), x2: x(2022), y1: y(preM), y2: y(preM), stroke: 'var(--older)', 'stroke-width': 4}, g1);
+  S('line', {x1: x(2023), x2: x(2025), y1: y(postM), y2: y(postM), stroke: 'var(--young)', 'stroke-width': 4}, g1);
+  S('text', {x: x(2018.5), y: y(preM) - 10, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: 'var(--ink)'}, g1).textContent = `Before: ${signed(preM, 0)}`;
+  S('text', {x: x(2024), y: y(postM) + 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: 'var(--ink)'}, g1).textContent = `After: ${signed(postM, 0)}`;
+  S('line', {x1: x(2015), x2: x(2025), y1: y(fit(2015)), y2: y(fit(2025)), stroke: 'var(--mute)', 'stroke-width': 2.5, 'stroke-dasharray': '7 5'}, g2);
+  S('text', {x: x(2016.2), y: y(fit(2015.6)) - 16, 'font-size': 13, 'font-weight': 700, fill: 'var(--ink)'}, g2).textContent = 'Trend since 2015';
+  const pts = S('g', {}, svg);
+  for (const r of SE) { const show = step === 2 || r.yr >= 2022;
+    const gg = S('g', {class: 'fade', opacity: show ? 1 : (step === 1 ? .18 : 1)}, pts), col = r.yr >= 2023 ? 'var(--young)' : 'var(--older)';
+    if (r.yr !== 2022) S('line', {x1: x(r.yr), x2: x(r.yr), y1: y(Math.max(lo, r.lo)), y2: y(Math.min(hi, r.hi)), stroke: col, 'stroke-width': 1.5, opacity: .55}, gg);
+    const c = S('circle', {cx: x(r.yr), cy: y(r.pct), r: 6, fill: col, stroke: 'var(--bg)', 'stroke-width': 2}, gg);
+    const hitc = S('circle', {cx: x(r.yr), cy: y(r.pct), r: 16, fill: 'transparent'}, gg);
+    hitc.addEventListener('pointermove', ev => showTip(`<b>${r.yr}</b><br>Gap vs 2022: ${signed(r.pct)}<br>95% CI ${signed(r.lo)} to ${signed(r.hi)}${r.yr === 2022 ? '<br>(reference year)' : ''}`, ev.pageX, ev.pageY));
+    hitc.addEventListener('pointerleave', hideTip); }
+  const t = $('#trap-text'), hs = H.sg_simple, ht = H.sg_trend;
+  t.innerHTML = step === 1
+    ? `<div class="big" style="color:var(--red)">${signed(hs.pct_effect)}</div><p><b>Looks like a ChatGPT shock!</b> Compare the average before ChatGPT with the average after, and young workers in Singapore's AI-exposed jobs fell well behind. The simple estimate is ${signed(hs.pct_effect)} (95% CI ${signed(hs.ci_low_pct)} to ${signed(hs.ci_high_pct)}).</p><p>Case closed? <button class="btn main" type="button" id="to2">Look further back →</button></p>`
+    : `<div class="big">${signed(ht.pct_effect)}</div><p><b>The trap.</b> The slide began in <b>2015</b>, seven years before ChatGPT, at roughly 2% a year relative to older workers. After 2022 the dots sit on the same trend line, if anything slightly above it.</p><p>Allowing for the earlier trend, the break after ChatGPT is ${signed(ht.pct_effect)} (95% CI ${signed(ht.ci_low_pct)} to ${signed(ht.ci_high_pct)}): no sign of an AI shock. <b>Lesson: always look at what was happening before.</b></p>`;
+  const b2 = $('#to2'); if (b2) b2.onclick = () => setStep(2);
+}
+function setStep(s) { step = s; $$('[data-step]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.step === s)); renderTrap(); }
+$$('[data-step]').forEach(b => b.onclick = () => setStep(+b.dataset.step));
+
+/* ---------- quiz ---------- */
+const lbl = c => byCode[c] ? byCode[c].label : c, sc = c => byCode[c] ? byCode[c].ilo.toFixed(2) : '';
+const QUIZ = [
+  {q: 'Which of these jobs is the MOST exposed to generative AI?', opts: [['251', 'Software developers'], ['413', 'Keyboard operators (typists, data entry)'], ['241', 'Finance professionals'], ['264', 'Authors and journalists']], ans: '413',
+   why: `Keyboard operators score ${sc('413')}, the highest of India's 127 jobs. Software developers score ${sc('251')}: high, but much of their work is still problem-solving AI only helps with.`},
+  {slider: true, q: 'In the US, by how much did young workers (22–25) in the most AI-exposed jobs fall behind less-exposed peers after ChatGPT?', ans: 19, tol: 5,
+   why: 'About 19%, from November 2022 to mid-2026 (Stanford Digital Economy Lab, "Canaries in the Coal Mine"). That result is what started this project.'},
+  {q: 'And in India? The main estimate for young workers (per 1 SD more AI exposure) is…', opts: [['a', '−19%, same as the US'], ['b', `${signed(H.india.pct_effect)}, too small to tell from zero`], ['c', '+12%, young workers gained'], ['d', '−40%, much worse than the US']], ans: 'b',
+   why: `${signed(H.india.pct_effect)} with a 95% interval of ${signed(H.india.ci_low_pct)} to ${signed(H.india.ci_high_pct)}. In salaried office and professional jobs it is even ${signed(H.india_whitecollar.pct_effect)}.`},
+  {q: 'In Singapore, when did young workers in AI-exposed jobs start falling behind older workers?', opts: [['a', 'Right after ChatGPT, in 2023'], ['b', 'During COVID, in 2020'], ['c', 'Already by 2015 or earlier'], ['d', 'They never fell behind']], ans: 'c',
+   why: 'The decline was already under way in 2015. Allowing for that trend, the break after ChatGPT is about zero. Ignoring it would wrongly blame AI.'},
+  {q: 'Which of these jobs is the LEAST exposed to generative AI?', opts: [['234', 'Primary school teachers'], ['512', 'Cooks'], ['931', 'Mining and construction labourers'], ['832', 'Car, van and motorcycle drivers']], ans: '931',
+   why: `Mining and construction labourers score ${sc('931')}, the lowest of all. Cooks ${sc('512')}, primary teachers ${sc('234')}, drivers ${sc('832')}. Physical, in-person work is hard for a chatbot.`},
+  {q: 'Why might India look so different from the US so far?', opts: [['a', 'Firms are adopting AI more slowly'], ['b', 'India has far fewer of the office jobs AI hits first'], ['c', 'It may simply be too early to see'], ['d', 'All of these could matter']], ans: 'd',
+   why: 'The research discusses all three. They cannot yet be told apart, which is why the project will keep updating as new survey rounds come out.'}];
+let qi = 0, score = 0, marks = [];
+function renderQuiz() {
+  const box = $('#quiz-box'), prog = '<div class="qprog">' + QUIZ.map((_, i) => `<i class="${marks[i] === true ? 'ok' : marks[i] === false ? 'no' : i === qi ? 'done' : ''}"></i>`).join('') + '</div>';
+  if (qi >= QUIZ.length) {
+    const t = score === 6 ? 'Labour economist in the making 🏆' : score >= 4 ? 'Sharp analyst 🔍' : score >= 2 ? 'Good start 📚' : 'Now you know more than most 💡';
+    box.innerHTML = prog + `<div class="final"><div class="big">${score}/6</div><p style="margin:8px auto;font-size:22px;font-weight:800">${t}</p><p class="mute" style="margin:0 auto 18px">The full evidence is in the research section.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn main" id="q-share" type="button">Copy my score</button><button class="btn" id="q-again" type="button">Play again</button><a class="btn" href="research/index.html">See the research</a></div></div>`;
+    $('#q-again').onclick = () => { qi = 0; score = 0; marks = []; renderQuiz(); };
+    $('#q-share').onclick = async e => { const url = location.href.split('#')[0]; try { await navigator.clipboard.writeText(`I scored ${score}/6 on the AI & First Jobs quiz (India and Singapore). Try it: ${url}#quiz`); e.target.textContent = 'Copied ✓'; } catch { e.target.textContent = 'Copy failed'; } };
+    return; }
+  const it = QUIZ[qi];
+  box.innerHTML = prog + `<p class="mute" style="margin:0 0 6px;font-size:14px">Question ${qi + 1} of ${QUIZ.length}</p><p class="qq">${it.q}</p>` +
+    (it.slider ? `<div class="slider"><input type="range" id="q-sl" min="0" max="40" value="5" aria-label="Your guess in percent"><output id="q-out">5%</output><button class="btn main" id="q-go" type="button">Lock it in</button></div>`
+      : '<div class="opts">' + it.opts.map(([k, t]) => `<button class="opt" type="button" data-k="${k}"><span>${t}</span><span class="mk"></span></button>`).join('') + '</div>') +
+    `<div class="explain" id="q-why"></div><div class="qnav"><span class="mute" style="font-size:15px">Score: ${score}</span><button class="btn" id="q-next" type="button" hidden>${qi === QUIZ.length - 1 ? 'See my score' : 'Next question →'}</button></div>`;
+  const done = ok => { marks[qi] = ok; if (ok) score++; const w = $('#q-why'); w.innerHTML = `<b>${ok ? '✅ Correct!' : '❌ Not quite.'}</b> ${it.why}`; w.classList.add('on'); const nx = $('#q-next'); nx.hidden = false; nx.focus(); };
+  if (it.slider) { const sl = $('#q-sl'), out = $('#q-out'); sl.oninput = () => out.textContent = sl.value + '%';
+    $('#q-go').onclick = () => { sl.disabled = true; $('#q-go').disabled = true; out.innerHTML = `${sl.value}% <span style="font-size:18px;color:var(--mute)">vs real</span> <span style="color:var(--red)">${it.ans}%</span>`; done(Math.abs(sl.value - it.ans) <= it.tol); }; }
+  else $$('.opt').forEach(b => b.onclick = () => { $$('.opt').forEach(o => { o.disabled = true; if (o.dataset.k === it.ans) { o.classList.add('right'); o.querySelector('.mk').textContent = '✓'; } });
+    if (b.dataset.k !== it.ans) { b.classList.add('wrong'); b.querySelector('.mk').textContent = '✗'; } done(b.dataset.k === it.ans); });
+  $('#q-next').onclick = () => { qi++; renderQuiz(); $('#quiz').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); };
+}
+
+/* ---------- research numbers + repo link ---------- */
+$('#r-in').textContent = signed(H.india.pct_effect); $('#r-sg').textContent = signed(H.sg_trend.pct_effect);
+const host = location.hostname, parts = location.pathname.split('/').filter(Boolean);
+if (host.endsWith('.github.io') && parts[0] && !parts[0].includes('.')) $('#code-door').href = `https://github.com/${host.replace('.github.io', '')}/${parts[0]}`;
+
+/* ---------- boot ---------- */
+renderDraw(); renderSwarm(); renderTrap(); renderQuiz();
+const fromHash = (location.hash.match(/job=(\d+)/) || [])[1];
+if (fromHash && byCode[fromHash]) pick(fromHash, false);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { renderDraw(); renderSwarm(); renderTrap(); const c = (location.hash.match(/job=(\d+)/) || [])[1]; if (c && $('#card').classList.contains('on')) { renderIndia(byCode[c]); renderSingapore(byCode[c]); } }, 200); });
 }
 </script>
 </body>

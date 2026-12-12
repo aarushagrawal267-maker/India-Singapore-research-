@@ -1,5 +1,5 @@
 """
-Rebuild docs/dashboard.html from the latest results (aggregate data only).
+Rebuild docs/research/dashboard.html from the latest results (aggregate data only).
 Run after analysis.py and singapore.py:  python src/build_dashboard.py
 Needs data/processed/cells.parquet (India) on this computer.
 """
@@ -71,9 +71,9 @@ def main():
     out["sg_event"] = e.assign(quarter=e.year.astype(str))[["quarter", "pct", "lo", "hi"]].round(2).to_dict("records")
 
     data = json.dumps(out, separators=(",", ":")).replace("<", "\\u003c")
-    tpl = (C.ROOT / "docs" / "dashboard_template.html").read_text()
-    (C.ROOT / "docs" / "dashboard.html").write_text(tpl.replace("__DATA__", data))
-    print("Wrote docs/dashboard.html")
+    tpl = (C.ROOT / "docs" / "research" / "dashboard_template.html").read_text()
+    (C.ROOT / "docs" / "research" / "dashboard.html").write_text(tpl.replace("__DATA__", data))
+    print("Wrote docs/research/dashboard.html")
 
 
 if __name__ == "__main__":

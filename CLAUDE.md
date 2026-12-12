@@ -8,14 +8,17 @@ Author: Aarush Agrawal (student, India). Goal: working paper on SSRN + public we
 Done:
 - India analysis on PLFS unit-level data (2021-22, 2022-23, 2023-24 + calendar 2025 as a check). Code in `src/`, results in `outputs/india/`.
 - Singapore analysis on MOM open data (2015-2025). `src/singapore.py`, results in `outputs/singapore/`.
-- Website in `docs/` (GitHub Pages): `index.html` (home) and `dashboard.html` (interactive, aggregate data only). `docs/dashboard_template.html` + `src/build_dashboard.py` regenerate the dashboard.
+- Website in `docs/` (GitHub Pages, live at https://aarushagrawal267-maker.github.io/India-Singapore-research-/):
+  - `index.html`: interactive explorer home (job checker, draw-it game, job map, Singapore trend trap, quiz). Data in `docs/data/explore_data.js`, built by `src/build_explore.py` from the published dashboard data + outputs (no microdata).
+  - `research/index.html` (research overview) and `research/dashboard.html` (research dashboard). `docs/research/dashboard_template.html` + `src/build_dashboard.py` regenerate the dashboard.
+  - `docs/dashboard.html` is only a redirect to `research/dashboard.html` (old address).
 - A private copy of the dashboard also exists as a claude.ai artifact: https://claude.ai/artifact/3uYBPZtnZfJHSJNCvyiRAQ
 
 Not done (next steps, in order):
-1. Put this folder in a new public GitHub repo under the student's account and turn on GitHub Pages (Settings > Pages > Deploy from branch > main, folder `/docs`). Check that the repo link on the home page works (it is filled in by script from the github.io address).
+1. DONE (12 Dec 2026): public repo github.com/aarushagrawal267-maker/India-Singapore-research-, GitHub Pages from `main` /docs, links checked.
 2. Student creates ORCID and SSRN accounts (the student must do this themselves).
 3. Paper: the STUDENT writes it in their own words (it goes on a university application, and they must be able to explain it in interviews). Help with outline (`PAPER_OUTLINE.md`), equations, tables, figures, checking numbers and reviewer-style feedback; do not ghost-write the prose. The paper must include an AI-use statement.
-4. When the paper is posted: update the "Working paper (coming soon)" button and citation in `docs/index.html` with the SSRN link; email a copy to nssunit.dsdd@mospi.gov.in (required by the MoSPI Data Access Agreement the student accepted).
+4. When the paper is posted: update the "Working paper (coming soon)" button and citation in `docs/research/index.html` and the "Working paper" card in `docs/index.html` with the SSRN link; email a copy to nssunit.dsdd@mospi.gov.in (required by the MoSPI Data Access Agreement the student accepted).
 5. Email the author of the arXiv:2606.13314 crosswalk repo (github.com/Kpmishra1998/nco2015-ai-exposure; it has no licence file) to ask permission to reuse it, and cite it.
 
 ## Data rules (important)
@@ -33,6 +36,7 @@ pip install -r requirements.txt
 python src/read_plfs.py && python src/build_panel.py && python src/analysis.py
 python src/singapore.py
 python src/build_dashboard.py
+python src/build_explore.py
 ```
 Optional check: `KEEP_OUTLIERS=1 python src/build_panel.py && KEEP_OUTLIERS=1 python src/analysis.py` (results with the broken weights kept).
 

@@ -41,13 +41,20 @@ python src/analysis.py        # -> outputs/india/
 
 # Singapore (data included)
 python src/singapore.py       # -> outputs/singapore/
+
+# Website
+python src/build_dashboard.py # -> docs/research/dashboard.html (needs processed PLFS data)
+python src/build_explore.py   # -> docs/data/explore_data.js (public aggregates only)
 ```
 
 Test the India pipeline without real data: `PRACTICE=1 python src/make_practice_data.py`, then run the three India steps with `PRACTICE=1`. The fake data has a built-in −9.5% effect that the code should recover.
 
 ## Website
 
-`docs/` holds the project website (`index.html`) and dashboard (`dashboard.html`), served by GitHub Pages. They show aggregate estimates only.
+`docs/` is served by GitHub Pages and shows aggregate estimates only:
+
+- `index.html`: interactive explorer for a general audience (job AI-exposure checker, "draw the line" game, map of all 127 Indian jobs, Singapore "trend trap", quiz). Its data, `docs/data/explore_data.js`, is rebuilt from published aggregates by `python src/build_explore.py` (no microdata needed).
+- `research/index.html` and `research/dashboard.html`: the main research overview and research dashboard (`python src/build_dashboard.py` rebuilds the dashboard; it needs the processed PLFS data).
 
 ## Licence and AI use
 

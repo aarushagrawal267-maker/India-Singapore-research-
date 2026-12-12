@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Has AI hit young workers in India and Singapore?</title>
+<meta name="claude:search" content="Home page of a student research project on whether generative AI has reduced jobs for young workers in India and Singapore, compared with the United States. Visitors read the question, the three headline findings, the method and limitations, and follow links to an interactive dashboard, the working paper and the code. Styled like a Swiss timetable with large figures and red accents.">
+<meta name="description" content="Student research project: has generative AI reduced jobs for young workers in India and Singapore? Evidence from national labour force surveys, with the US as a benchmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#d9d9d9,#2c2c2c);--red:#e4002b;--soft:light-dark(#f3f3f3,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{border-top:6px solid var(--ink);padding:28px 0 40px}
+p{max-width:68ch}.mute{color:var(--mute)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:18px 0;font-size:15px}
+nav .links{display:flex;flex-wrap:wrap;gap:6px 20px}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.name{font-stretch:112%;font-weight:800}
+.hero{padding:24px 0 8px}
+.hero h1{font-size:clamp(34px,6vw,60px);max-width:18ch}
+.lede{font-size:clamp(18px,2vw,21px);margin:18px 0 0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:30px 0 0;border-top:1px solid var(--rule)}
+.fig{padding:18px 18px 20px 0;border-bottom:1px solid var(--rule)}
+.fig .big{font-size:clamp(48px,7vw,80px)}
+.fig .big.red{color:var(--red)}
+.fig b{display:block;margin-top:8px;font-size:15px;text-transform:none}
+.fig p{margin:4px 0 0;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<header class="wrap">
+  <nav>
+    <span class="name">Aarush Agrawal</span>
+    <span class="links"><a href="../index.html">Explorer</a><a href="dashboard.html">Dashboard</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#cite">Cite</a><a id="nav-code" href="#code">Code</a></span>
+  </nav>
+  <div class="hero">
+    <h1>Has generative AI hit young workers in India and Singapore?</h1>
+    <p class="lede">After ChatGPT, young workers in AI-exposed jobs in the United States fell sharply behind. Using national labour force surveys, I test whether the same has happened in India and Singapore. So far, it has not.</p>
+    <div class="figs">
+      <div class="fig"><div class="big">−2.5%</div><b>India, not significant</b><p>Young (20–29) vs older (30–59) workers, per 1 SD more AI exposure, after ChatGPT. 95% CI −5.3% to +0.4%.</p></div>
+      <div class="fig"><div class="big">−0.5%</div><b>Singapore, not significant</b><p>Same comparison, after allowing for a decline that began in 2015. 95% CI −11.0% to +11.3%.</p></div>
+      <div class="fig"><div class="big red">−19%</div><b>United States, benchmark</b><p>Young workers in AI-exposed jobs vs less-exposed peers, 2022–2026 (Stanford Digital Economy Lab).</p></div>
+    </div>
+    <div class="cta">
+      <a class="btn main" href="dashboard.html">Open the interactive dashboard</a>
+      <a class="btn" id="paper-link" href="#cite" aria-disabled="true">Working paper (coming soon)</a>
+      <a class="btn" id="code-link" href="#code">Code and data</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}
+.three h3{font-size:19px;margin:12px 0 4px;font-stretch:112%}
+.three p{font-size:16px;margin:0 0 10px}
+</style>
+<section class="wrap" id="findings">
+  <h2>What I found</h2>
+  <div class="three">
+    <div>
+      <h3>India: no clear effect</h3>
+      <p>Across 2.41 million survey records from 2021 to 2025, young workers in AI-exposed jobs moved in step with older workers after ChatGPT. In salaried office and professional jobs, where AI should matter most, they did slightly better (+3.8%, not significant). The result holds in 15 versions of the test.</p>
+    </div>
+    <div>
+      <h3>Singapore: an older slide</h3>
+      <p>A simple before-and-after comparison suggests a −12.2% drop for young workers in exposed jobs. But the yearly data show that decline began in 2015, years before ChatGPT. Allowing for it, the change after ChatGPT is −0.5%.</p>
+    </div>
+    <div>
+      <h3>Why it matters</h3>
+      <p>The US pattern has not, so far, appeared in India or Singapore. In India the most AI-exposed jobs are mostly in retail and small business, not IT. The Singapore result is a warning: comparisons that ignore earlier trends can blame AI for changes that started before it.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 40px}
+.cols h3{font-size:17px;margin:14px 0 4px}
+.cols p,.cols li{font-size:15px}
+.cols ul{padding-left:18px;margin:0}
+</style>
+<section class="wrap" id="method">
+  <h2>How it was done</h2>
+  <div class="cols">
+    <div>
+      <h3>Data</h3>
+      <p>India: Periodic Labour Force Survey unit-level data (MoSPI), July 2021 – December 2025, with official survey weights and 127 occupations. Singapore: Ministry of Manpower's Comprehensive Labour Force Survey, employed residents by occupation and age, 2015–2025, 8 occupation groups.</p>
+      <h3>AI exposure</h3>
+      <p>The ILO's 2025 global index of occupational exposure to generative AI, linked to Indian occupation codes and averaged for Singapore's occupation groups, on one common scale.</p>
+    </div>
+    <div>
+      <h3>Comparison</h3>
+      <p>A triple difference: young vs older workers, in more vs less exposed jobs, before vs after ChatGPT. Estimated with Poisson regression and fixed effects that absorb anything hitting a whole occupation or a whole age group. Quarter-by-quarter (India) and year-by-year (Singapore) checks test for earlier trends.</p>
+    </div>
+    <div>
+      <h3>Limits</h3>
+      <ul>
+        <li>India has only five quarters before ChatGPT with comparable occupation codes.</li>
+        <li>Singapore publishes only 8 broad occupation groups, once a year.</li>
+        <li>Exposure scores measure what AI could do, not what firms have adopted.</li>
+        <li>Effects may still appear later; this is evidence up to 2025.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.citebox{background:var(--soft);padding:16px;font-size:15px;max-width:80ch;overflow-wrap:anywhere}
+.copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;margin-top:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+</style>
+<section class="wrap" id="cite">
+  <h2>Paper and citation</h2>
+  <p>The working paper will be posted on SSRN. Until then, please cite the project as:</p>
+  <div class="citebox" id="cite-text">Agrawal, A. (2026). Has Generative AI Hit Young Workers in India and Singapore? Evidence from Labour Force Surveys. Working paper.</div>
+  <button class="copy" id="copy-btn" type="button">Copy citation</button>
+</section>
+
+<section class="wrap" id="code">
+  <h2>Code and data</h2>
+  <p>All analysis code, the AI-exposure scores, the Singapore data and the aggregate results are open in this project's <a id="repo-link" href="#code">GitHub repository</a>. India's unit-level survey data cannot be shared under MoSPI's terms; anyone can request it free from microdata.gov.in and rerun every step.</p>
+  <p class="mute" style="font-size:15px">Sources: MoSPI Periodic Labour Force Survey; Singapore Ministry of Manpower via data.gov.sg; Gmyrek et al. (2025), ILO Working Paper 140; arXiv:2606.13314 occupation crosswalk; Brynjolfsson, Chandar &amp; Chen, "Canaries in the Coal Mine", Stanford Digital Economy Lab.</p>
+</section>
+
+<style>
+footer{padding:24px 0 48px;font-size:14px;border-top:1px solid var(--rule)}
+</style>
+<footer class="wrap mute">Independent student research by Aarush Agrawal, 2026. Only aggregate estimates are published. Analysis code was written with help from Claude (Anthropic); the findings and the paper are the author's.</footer>
+
+<script>
+{
+  // Link to the GitHub repository when the site runs on GitHub Pages.
+  const h = location.hostname, parts = location.pathname.split('/').filter(Boolean);
+  if (h.endsWith('.github.io')) {
+    const user = h.replace('.github.io', ''), repo = parts[0] && !parts[0].includes('.') ? parts[0] : h;
+    const url = `https://github.com/${user}/${repo}`;
+    for (const id of ['repo-link', 'code-link', 'nav-code']) document.getElementById(id).href = url;
+  }
+  const btn = document.getElementById('copy-btn');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('cite-text').textContent); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select the text above to copy'; }
+  });
+}
+</script>
+</body>
+</html>
