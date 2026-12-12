@@ -7,17 +7,21 @@
 <meta name="claude:search" content="Home page of a student research project on whether generative AI has reduced jobs for young workers in India and Singapore, compared with the United States. Visitors read the question, the three headline findings, the method and limitations, and follow links to an interactive dashboard, the working paper and the code. Styled like a Swiss timetable with large figures and red accents.">
 <meta name="description" content="Student research project: has generative AI reduced jobs for young workers in India and Singapore? Evidence from national labour force surveys, with the US as a benchmark.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#d9d9d9,#2c2c2c);--red:#e4002b;--soft:light-dark(#f3f3f3,#181818)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#d9d9d9,#2c2c2c);--red:#e4002b;--red-ink:light-dark(#e4002b,#ff4d5e);--soft:light-dark(#f3f3f3,#181818)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:10px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+b,strong,h3,h4,th{font-weight:500}
+h1,h2,.big{font-stretch:112%;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:16px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{border-top:6px solid var(--ink);padding:28px 0 40px}
-p{max-width:68ch}.mute{color:var(--mute)}
+section.wrap{padding-block:0 48px}
+section.wrap::before{content:"";display:block;height:6px;background:var(--ink);margin-bottom:32px}
+section.wrap>:last-child{margin-bottom:0}
+p{max-width:68ch;margin:0 0 16px}.mute{color:var(--mute)}.small{font-size:14px}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -25,24 +29,27 @@ a{color:inherit}
 <body>
 
 <style>
-nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:18px 0;font-size:15px}
-nav .links{display:flex;flex-wrap:wrap;gap:6px 20px}
-nav a{text-decoration:none;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:16px 0;font-size:16px}
+nav .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+nav a{text-decoration:none;padding:8px 0;line-height:28px}
 nav a:hover,nav a:focus-visible{text-decoration:underline}
-.name{font-stretch:112%;font-weight:800}
-.hero{padding:24px 0 8px}
-.hero h1{font-size:clamp(34px,6vw,60px);max-width:18ch}
-.lede{font-size:clamp(18px,2vw,21px);margin:18px 0 0;max-width:60ch}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:30px 0 0;border-top:1px solid var(--rule)}
-.fig{padding:18px 18px 20px 0;border-bottom:1px solid var(--rule)}
+.name{font-stretch:112%;font-weight:600}
+.hero{padding:clamp(48px,7vw,96px) 0 48px}
+.hero h1{font-size:clamp(36px,6vw,60px);max-width:18ch}
+.lede{font-size:20px;margin:20px 0 0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:32px 0 0;border-top:1px solid var(--rule)}
+.fig{padding:20px 20px 20px 0;border-bottom:1px solid var(--rule)}
 .fig .big{font-size:clamp(48px,7vw,80px)}
-.fig .big.red{color:var(--red)}
-.fig b{display:block;margin-top:8px;font-size:15px;text-transform:none}
-.fig p{margin:4px 0 0;font-size:15px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.fig .big.red{color:var(--red-ink)}
+.fig b{display:block;margin-top:8px;font-size:16px;font-weight:500}
+.fig p{margin:4px 0 0;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
+.btn,.copy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500;line-height:1.25;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.22,1,0.36,1),border-color 160ms cubic-bezier(0.22,1,0.36,1),color 160ms cubic-bezier(0.22,1,0.36,1)}
+.btn:hover,.copy:hover{background:var(--soft)}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.btn.main:hover{background:#c40025;border-color:#c40025}
+.btn[aria-disabled=true],.btn[aria-disabled=true]:hover{background:var(--soft);border-color:var(--rule);color:var(--mute);opacity:1;cursor:not-allowed}
+@media (max-width:480px){nav .links{gap:4px 12px;font-size:14px}.cta .btn{flex:1 1 100%}}
 .btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 <header class="wrap">
@@ -56,20 +63,22 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
     <div class="figs">
       <div class="fig"><div class="big">−2.5%</div><b>India, not significant</b><p>Young (20–29) vs older (30–59) workers, per 1 SD more AI exposure, after ChatGPT. 95% CI −5.3% to +0.4%.</p></div>
       <div class="fig"><div class="big">−0.5%</div><b>Singapore, not significant</b><p>Same comparison, after allowing for a decline that began in 2015. 95% CI −11.0% to +11.3%.</p></div>
-      <div class="fig"><div class="big red">−19%</div><b>United States, benchmark</b><p>Young workers in AI-exposed jobs vs less-exposed peers, 2022–2026 (Stanford Digital Economy Lab).</p></div>
+      <div class="fig"><div class="big red">−19%</div><b>United States, benchmark</b><p>Young workers in AI-exposed jobs vs less-exposed peers, 2022–2026 (Stanford Digital Economy Lab)</p></div>
     </div>
     <div class="cta">
       <a class="btn main" href="dashboard.html">Open the interactive dashboard</a>
-      <a class="btn" id="paper-link" href="#cite" aria-disabled="true">Working paper (coming soon)</a>
+      <a class="btn" id="paper-link" href="#cite" aria-disabled="true" tabindex="-1">Working paper (coming soon)</a>
       <a class="btn" id="code-link" href="#code">Code and data</a>
     </div>
   </div>
 </header>
 
 <style>
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}
-.three h3{font-size:19px;margin:12px 0 4px;font-stretch:112%}
-.three p{font-size:16px;margin:0 0 10px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+.three h3,.cols h3{font-size:18px;font-stretch:112%;font-weight:500;line-height:1.3;margin:24px 0 4px}
+.three h3:first-child,.cols h3:first-child{margin-top:0}
+.three p,.cols p,.cols ul{margin:0 0 12px}
+.three p:last-child,.cols p:last-child,.cols ul:last-child{margin-bottom:0}
 </style>
 <section class="wrap" id="findings">
   <h2>What I found</h2>
@@ -90,19 +99,17 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 </section>
 
 <style>
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 40px}
-.cols h3{font-size:17px;margin:14px 0 4px}
-.cols p,.cols li{font-size:15px}
-.cols ul{padding-left:18px;margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.cols ul{padding-left:20px}
 </style>
 <section class="wrap" id="method">
   <h2>How it was done</h2>
   <div class="cols">
     <div>
       <h3>Data</h3>
-      <p>India: Periodic Labour Force Survey unit-level data (MoSPI), July 2021 – December 2025, with official survey weights and 127 occupations. Singapore: Ministry of Manpower's Comprehensive Labour Force Survey, employed residents by occupation and age, 2015–2025, 8 occupation groups.</p>
+      <p>India: Periodic Labour Force Survey unit-level data (MoSPI), July 2021–December 2025, with official survey weights and 127 occupations. Singapore: Ministry of Manpower’s Comprehensive Labour Force Survey, employed residents by occupation and age, 2015–2025, 8 occupation groups.</p>
       <h3>AI exposure</h3>
-      <p>The ILO's 2025 global index of occupational exposure to generative AI, linked to Indian occupation codes and averaged for Singapore's occupation groups, on one common scale.</p>
+      <p>The ILO’s 2025 global index of occupational exposure to generative AI, linked to Indian occupation codes and averaged for Singapore’s occupation groups, on one common scale.</p>
     </div>
     <div>
       <h3>Comparison</h3>
@@ -111,7 +118,7 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
     <div>
       <h3>Limits</h3>
       <ul>
-        <li>India has only five quarters before ChatGPT with comparable occupation codes.</li>
+        <li>India has only 5 quarters before ChatGPT with comparable occupation codes.</li>
         <li>Singapore publishes only 8 broad occupation groups, once a year.</li>
         <li>Exposure scores measure what AI could do, not what firms have adopted.</li>
         <li>Effects may still appear later; this is evidence up to 2025.</li>
@@ -121,8 +128,8 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 </section>
 
 <style>
-.citebox{background:var(--soft);padding:16px;font-size:15px;max-width:80ch;overflow-wrap:anywhere}
-.copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;margin-top:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.citebox{background:var(--soft);padding:16px;font-size:14px;max-width:80ch;overflow-wrap:anywhere}
+.copy{margin-top:12px}
 </style>
 <section class="wrap" id="cite">
   <h2>Paper and citation</h2>
@@ -133,14 +140,15 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 
 <section class="wrap" id="code">
   <h2>Code and data</h2>
-  <p>All analysis code, the AI-exposure scores, the Singapore data and the aggregate results are open in this project's <a id="repo-link" href="#code">GitHub repository</a>. India's unit-level survey data cannot be shared under MoSPI's terms; anyone can request it free from microdata.gov.in and rerun every step.</p>
-  <p class="mute" style="font-size:15px">Sources: MoSPI Periodic Labour Force Survey; Singapore Ministry of Manpower via data.gov.sg; Gmyrek et al. (2025), ILO Working Paper 140; arXiv:2606.13314 occupation crosswalk; Brynjolfsson, Chandar &amp; Chen, "Canaries in the Coal Mine", Stanford Digital Economy Lab.</p>
+  <p>All analysis code, the AI-exposure scores, the Singapore data and the aggregate results are open in this project’s <a id="repo-link" href="#code">GitHub repository</a>. India’s unit-level survey data cannot be shared under MoSPI’s terms; anyone can request it free from microdata.gov.in and rerun every step.</p>
+  <p class="mute small">Sources: MoSPI Periodic Labour Force Survey; Singapore Ministry of Manpower via data.gov.sg; Gmyrek et al. (2025), ILO Working Paper 140; arXiv:2606.13314 occupation crosswalk; Brynjolfsson, Chandar &amp; Chen, “Canaries in the Coal Mine”, Stanford Digital Economy Lab.</p>
 </section>
 
 <style>
-footer{padding:24px 0 48px;font-size:14px;border-top:1px solid var(--rule)}
+footer.wrap{padding-block:0 48px;font-size:14px}
+footer.wrap::before{content:"";display:block;height:1px;background:var(--rule);margin-bottom:24px}
 </style>
-<footer class="wrap mute">Independent student research by Aarush Agrawal, 2026. Only aggregate estimates are published. Analysis code was written with help from Claude (Anthropic); the findings and the paper are the author's.</footer>
+<footer class="wrap mute">Independent student research by Aarush Agrawal, 2026. Only aggregate estimates are published. Analysis code was written with help from Claude (Anthropic); the findings and the paper are the author’s.</footer>
 
 <script>
 {
@@ -151,6 +159,8 @@ footer{padding:24px 0 48px;font-size:14px;border-top:1px solid var(--rule)}
     const url = `https://github.com/${user}/${repo}`;
     for (const id of ['repo-link', 'code-link', 'nav-code']) document.getElementById(id).href = url;
   }
+  // The working-paper link is not live yet: ignore clicks until it points to SSRN.
+  for (const a of document.querySelectorAll('a[aria-disabled=true]')) a.addEventListener('click', e => e.preventDefault());
   const btn = document.getElementById('copy-btn');
   btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(document.getElementById('cite-text').textContent); btn.textContent = 'Copied'; }

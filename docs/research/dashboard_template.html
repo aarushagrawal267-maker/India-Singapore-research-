@@ -6,17 +6,21 @@
 <title>AI and young workers in India and Singapore</title>
 <meta name="claude:search" content="A research dashboard asking whether generative AI has reduced jobs for young workers in India and Singapore, using national labour force survey data, with the United States as a benchmark. Readers switch between worker groups, read quarter-by-quarter estimates, compare robustness checks and look up any occupation's AI exposure and employment trend. Styled like a Swiss timetable, with large figures and red accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#d9d9d9,#2c2c2c);--red:#e4002b;--soft:light-dark(#f3f3f3,#181818)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#d9d9d9,#2c2c2c);--red:#e4002b;--red-ink:light-dark(#e4002b,#ff4d5e);--soft:light-dark(#f3f3f3,#181818)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+b,strong,h3,h4,th{font-weight:500}
+h1,h2,.big{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:600;line-height:1.05;margin:0}
 h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:8px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{border-top:6px solid var(--ink);padding:28px 0 40px}
-.mute{color:var(--mute)}p{max-width:68ch}
+section.wrap{padding-block:0 48px}
+section.wrap::before{content:"";display:block;height:6px;background:var(--ink);margin-bottom:32px}
+section.wrap>:last-child{margin-bottom:0}
+.mute{color:var(--mute)}.small{font-size:14px}p{max-width:68ch}p.small{margin-block:16px}
 pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -24,40 +28,44 @@ pre,.scroll{overflow-x:auto}
 <body>
 
 <style>
-.top{padding-top:36px;padding-bottom:8px}
+nav.wrap{padding-top:16px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px}
+nav.wrap a{color:inherit}
+.top{padding-top:36px;padding-bottom:48px}
 .top h1{font-size:clamp(32px,5.2vw,52px);max-width:22ch}
-.by{margin:14px 0 0;color:var(--mute);font-size:15px}
+.by{margin:16px 0 0;color:var(--mute);font-size:14px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;margin:28px 0 0;border-top:1px solid var(--rule)}
-.fig{padding:16px 16px 18px 0;border-bottom:1px solid var(--rule)}
+.fig{padding:16px 16px 20px 0;border-bottom:1px solid var(--rule)}
 .fig .big{font-size:clamp(40px,6vw,64px)}
-.fig .big.red{color:var(--red)}
-.fig p{margin:6px 0 0;font-size:15px}
+.fig .big.red{color:var(--red-ink)}
+.fig p{margin:8px 0 0;font-size:14px}
+.fig .ci{display:block;margin-top:4px}
 .note{font-size:14px;margin:12px 0 0}
 </style>
-<nav class="wrap" style="padding-top:16px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px"><a href="index.html" style="color:inherit">← Research home</a><a href="../index.html" style="color:inherit">Interactive explorer</a></nav>
+<nav class="wrap"><a href="index.html">← Research home</a><a href="../index.html">Interactive explorer</a></nav>
 <header class="wrap top">
-  <h1>No ChatGPT shock to young workers' jobs in India or Singapore, yet</h1>
-  <p class="by">Aarush Agrawal · Independent research · Working paper, December 2026 · Data: India's Periodic Labour Force Survey (MoSPI), 2021–2025, <span id="f-n"></span> records; Singapore's Comprehensive Labour Force Survey (MOM), 2015–2025</p>
+  <h1>No ChatGPT shock to young workers’ jobs in India or Singapore, yet</h1>
+  <p class="by">Aarush Agrawal · Independent research · Working paper, December 2026 · Data: India’s Periodic Labour Force Survey (MoSPI), 2021–2025, <span id="f-n"></span> records; Singapore’s Comprehensive Labour Force Survey (MOM), 2015–2025</p>
   <div class="figs">
-    <div class="fig"><div class="big" id="f-main"></div><p>India: change in employment of 20–29-year-olds vs 30–59-year-olds per 1 SD more AI exposure, after ChatGPT. <span class="mute" id="f-main-ci"></span></p></div>
-    <div class="fig"><div class="big" id="f-sg"></div><p>Singapore: same comparison, after allowing for a decline that began in 2015, long before ChatGPT. <span class="mute" id="f-sg-ci"></span></p></div>
-    <div class="fig"><div class="big" id="f-wc"></div><p>India, salaried office and professional jobs only, where AI should matter most. <span class="mute" id="f-wc-ci"></span></p></div>
-    <div class="fig"><div class="big red">−19%</div><p>United States: employment of 22–25-year-olds in AI-exposed jobs vs less-exposed peers, Nov 2022 to Jun 2026 (Stanford Digital Economy Lab; an earlier regression estimate was −13%).</p></div>
+    <div class="fig"><div class="big" id="f-main"></div><p>India: change in employment of 20–29-year-olds vs 30–59-year-olds per 1 SD more AI exposure, after ChatGPT <span class="mute ci" id="f-main-ci"></span></p></div>
+    <div class="fig"><div class="big" id="f-sg"></div><p>Singapore: same comparison, after allowing for a decline that began in 2015, long before ChatGPT <span class="mute ci" id="f-sg-ci"></span></p></div>
+    <div class="fig"><div class="big" id="f-wc"></div><p>India, salaried office and professional jobs only, where AI should matter most <span class="mute ci" id="f-wc-ci"></span></p></div>
+    <div class="fig"><div class="big red">−19%</div><p>United States: employment of 22–25-year-olds in AI-exposed jobs vs less-exposed peers, Nov 2022–Jun 2026 (Stanford Digital Economy Lab; an earlier regression estimate was −13%)</p></div>
     </div>
   <p class="note mute">India and Singapore are estimated here with the same method and the same AI-exposure scale. The US figure comes from a separate study with different data and is shown as a benchmark.</p>
 </header>
 
 <style>
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
-.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.seg button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;transition:background-color 160ms cubic-bezier(0.22,1,0.36,1),color 160ms cubic-bezier(0.22,1,0.36,1)}
+.seg button:hover:not([aria-pressed=true]){background:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;overflow:visible}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;white-space:nowrap;display:none;z-index:2}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0 0}
-.key span{display:inline-flex;align-items:center;gap:6px}
-.key i{display:inline-block;width:22px;border-top:3px solid}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:20px;padding:8px 12px;white-space:nowrap;display:none;z-index:2}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;margin:4px 0 0}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:24px;border-top:3px solid}
 </style>
 <section class="wrap" id="trends">
   <h2>India: young workers in the most AI-exposed jobs moved with everyone else</h2>
@@ -78,9 +86,9 @@ pre,.scroll{overflow-x:auto}
 </section>
 
 <style>
-.forest{margin:18px 0 0}
-.frow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 5.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.frow.head{font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink)}
+.forest{margin:16px 0 0}
+.frow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 5.5em;gap:12px;align-items:center;min-height:40px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:24px}
+.frow.head{font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
 .track{position:relative;height:22px}
 .track .zero{position:absolute;top:0;bottom:0;border-left:1px dashed var(--mute)}
 .track .ci{position:absolute;top:10px;height:2px;background:var(--ink)}
@@ -90,16 +98,16 @@ pre,.scroll{overflow-x:auto}
 @media(max-width:600px){.frow{grid-template-columns:minmax(0,1fr) 5em}.frow .track{grid-column:1/-1;grid-row:2}.frow .axis{display:none}}
 </style>
 <section class="wrap" id="singapore">
-  <h2>Singapore: young workers' slide began years before ChatGPT</h2>
-  <p>Each point compares young (20–29) with older (30–59) workers, per 1 SD more AI exposure, against June 2022, across Singapore's 8 major occupation groups. The line falls steadily from 2015, before ChatGPT existed, and keeps the same path afterwards. Ignoring that earlier trend would wrongly suggest a <span id="sg-raw"></span> ChatGPT effect.</p>
+  <h2>Singapore: young workers’ slide began years before ChatGPT</h2>
+  <p>Each point compares young (20–29) with older (30–59) workers, per 1 SD more AI exposure, against June 2022, across Singapore’s 8 major occupation groups. The line falls steadily from 2015, before ChatGPT existed, and keeps the same path afterwards. Ignoring that earlier trend would wrongly suggest a <span id="sg-raw"></span> ChatGPT effect.</p>
   <div class="chart" id="sg-chart"><svg id="sg-svg" height="320" role="img" aria-label="Singapore yearly estimates with confidence band"></svg><div class="tip"></div></div>
   <div class="forest" id="sg-forest"></div>
-  <p class="mute" style="font-size:15px">Context: 74.4% of Singapore's fresh university graduates found full-time permanent jobs in 2025, down from 87.5% in 2022 (Graduate Employment Survey). Officials say AI's role in that fall is still unclear.</p>
+  <p class="mute small">Context: 74.4% of Singapore’s fresh university graduates found full-time permanent jobs in 2025, down from 87.5% in 2022 (Graduate Employment Survey). Officials say AI’s role in that fall is still unclear.</p>
 </section>
 
 <section class="wrap" id="checks">
   <h2>India: the answer holds across 15 ways of asking the question</h2>
-  <p>Estimated effect on young workers' employment with 95% confidence interval. Red squares are statistically significant at 5%. Most estimates are small and their intervals cross zero. Two versions reach significance: the "most exposed fifth" comparison, whose quarter-by-quarter check shows a spike before ChatGPT, and the narrower 20–24 age group. Neither holds in office and professional jobs.</p>
+  <p>Estimated effect on young workers’ employment with 95% confidence interval. Red squares are statistically significant at 5%. Most estimates are small and their intervals cross zero. Two versions reach significance: the “most exposed fifth” comparison, whose quarter-by-quarter check shows a spike before ChatGPT, and the narrower 20–24 age group. Neither holds in office and professional jobs.</p>
   <div class="forest" id="forest"></div>
 </section>
 
@@ -107,21 +115,23 @@ pre,.scroll{overflow-x:auto}
 .explore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;margin-top:16px}
 @media(max-width:820px){.explore{grid-template-columns:minmax(0,1fr)}}
 .search{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
-.list{list-style:none;margin:10px 0 0;padding:0;max-height:380px;overflow-y:auto;border-top:1px solid var(--rule)}
-.list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;padding:10px 4px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:15px}
+.list{list-style:none;margin:8px 0 0;padding:0;max-height:380px;overflow-y:auto;border-top:1px solid var(--rule)}
+.list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;min-height:44px;align-items:center;padding:8px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:16px;line-height:24px;transition:background-color 160ms cubic-bezier(0.22,1,0.36,1)}
 .list button:hover,.list button[aria-current=true]{background:var(--soft)}
+.list button[aria-current=true]{box-shadow:inset 2px 0 0 var(--ink)}
+.list .empty{display:flex;align-items:center;min-height:44px;padding:8px;line-height:24px}
 .list button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .bar{display:inline-block;height:8px;background:var(--red);vertical-align:middle}
-.occ h3{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0}
-.occ .meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 6px;font-size:15px}
-.occ .meta b{font-size:24px;font-stretch:112%}
+.occ h3{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:600;font-size:24px;line-height:1.1;margin:0}
+.occ .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin:12px 0 8px;font-size:14px}
+.occ .meta b{font-size:24px;font-stretch:112%;font-weight:600}
 </style>
 <section class="wrap" id="explorer">
   <h2>India: look up any job</h2>
   <p>Type a job to see its AI-exposure score (ILO 2025 index, 0 to 1) and how many young and older people worked in it each quarter, in thousands. Cells based on fewer than 10 survey responses are hidden.</p>
   <div class="explore">
     <div>
-      <label for="q" class="mute" style="font-size:14px">Search 127 occupations</label>
+      <label for="q" class="mute small">Search 127 occupations</label>
       <input id="q" class="search" type="search" placeholder="e.g. software, clerk, teacher" autocomplete="off">
       <ul class="list" id="occ-list"></ul>
     </div>
@@ -135,22 +145,24 @@ pre,.scroll{overflow-x:auto}
 </section>
 
 <style>
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 40px}
-.cols h3{font-size:17px;margin:14px 0 4px}
-.cols p,.cols li{font-size:15px}
-.cols ul{padding-left:18px;margin:0}
-footer{padding:20px 0 48px;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;margin-top:16px}
+.cols h3{font-size:16px;font-stretch:112%;margin:24px 0 8px}
+.cols h3:first-child{margin-top:0}
+.cols p{margin:0}
+.cols p,.cols li{font-size:16px}
+.cols ul{padding-left:20px;margin:0}
+footer.wrap{padding-block:16px 48px;font-size:14px}
 </style>
 <section class="wrap" id="method">
   <h2>How this was measured</h2>
   <div class="cols">
     <div>
       <h3>Data</h3>
-      <p>Unit-level Periodic Labour Force Survey (first-visit person records), July 2021 – June 2024, plus calendar 2025 as a check, with official survey weights. Employment by usual principal activity status, ages 15–64. Occupations are 3-digit NCO-2015 codes, which start in 2021-22.</p>
+      <p>Unit-level Periodic Labour Force Survey (first-visit person records), July 2021–June 2024, plus calendar 2025 as a check, with official survey weights. Employment by usual principal activity status, ages 15–64. Occupations are 3-digit NCO-2015 codes, which start in 2021–22.</p>
       <h3>Singapore data</h3>
       <p>Ministry of Manpower, Comprehensive Labour Force Survey: employed residents by occupation (8 SSOC major groups, mapped to SSOC 2024), 5-year age band and sex, every June 2015–2025, from data.gov.sg under the Singapore Open Data Licence. Figures are rounded to the nearest 100.</p>
       <h3>AI exposure</h3>
-      <p>ILO 2025 refined global index of occupational exposure to generative AI (Working Paper 140), linked to Indian codes with the public crosswalk released with arXiv:2606.13314. All employed records matched. For Singapore, scores are averaged over the occupations in each major group and put on India's scale.</p>
+      <p>ILO 2025 refined global index of occupational exposure to generative AI (Working Paper 140), linked to Indian codes with the public crosswalk released with arXiv:2606.13314. All employed records matched. For Singapore, scores are averaged over the occupations in each major group and put on India’s scale.</p>
     </div>
     <div>
       <h3>Comparison</h3>
@@ -172,7 +184,7 @@ footer{padding:20px 0 48px;font-size:14px}
         <li>MoSPI, Periodic Labour Force Survey unit-level data, microdata.gov.in</li>
         <li>Gmyrek et al. (2025), ILO Working Paper 140</li>
         <li>arXiv:2606.13314, NCO-2015 exposure crosswalk</li>
-        <li>Brynjolfsson, Chandar &amp; Chen, "Canaries in the Coal Mine", Stanford Digital Economy Lab</li>
+        <li>Brynjolfsson, Chandar &amp; Chen, “Canaries in the Coal Mine”, Stanford Digital Economy Lab</li>
         <li>MOM, Employed Residents by Occupation, Age and Sex, data.gov.sg dataset d_9392faa714d5e5809b07b10fbff2993e</li>
         <li>Singapore Joint Autonomous Universities Graduate Employment Survey 2025 (MOE); NUS Business School BizBeat for the 2022 figure</li>
       </ul>
@@ -203,6 +215,8 @@ setT('sg-raw', fmt(sgRaw.pct_effect));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const fmt0 = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d) + '%';
+const niceStep = (span, target) => { const raw = span / target, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
 const qLabel = q => { if (!q.includes('Q')) return 'June ' + q; const [y, n] = q.split('Q'); return ['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec'][n - 1] + ' ' + y; };
 
 function lineChart(svg, cfg) {
@@ -212,24 +226,29 @@ function lineChart(svg, cfg) {
   const xs = cfg.x, n = xs.length;
   const vals = cfg.series.flatMap(s => s.values.filter(v => v != null)).concat(cfg.band ? cfg.band.flatMap(b => [b.lo, b.hi]) : []);
   let lo = Math.min(...vals, cfg.zero ?? Infinity), hi = Math.max(...vals, cfg.zero ?? -Infinity);
+  if (!isFinite(lo) || !isFinite(hi)) { lo = 0; hi = 1; }
   const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const step = niceStep(hi - lo, 5), dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+  lo = Math.floor(lo / step + 1e-9) * step; hi = Math.ceil(hi / step - 1e-9) * step;
+  const tick = cfg.tick || (v => v.toFixed(dec));
   const X = i => m.l + (W - m.l - m.r) * (n === 1 ? 0.5 : i / (n - 1));
   const Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
   const ink = css('--ink'), mute = css('--mute'), rule = css('--rule');
-  const step = (hi - lo) / 4;
-  for (let k = 0; k <= 4; k++) {
-    const v = lo + step * k, y = Y(v);
+  for (let k = Math.round(lo / step); k <= Math.round(hi / step); k++) {
+    const v = k === 0 ? 0 : k * step, y = Y(v);
     el('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: rule }, svg);
-    const t = el('text', { x: m.l - 6, y: y + 4, 'text-anchor': 'end', 'font-size': 12, fill: mute }, svg);
-    t.textContent = Math.abs(hi - lo) > 20 ? Math.round(v) : v.toFixed(1);
+    const t = el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 12, fill: mute }, svg);
+    t.textContent = tick(v, dec);
   }
   if (cfg.zero != null) el('line', { x1: m.l, x2: W - m.r, y1: Y(cfg.zero), y2: Y(cfg.zero), stroke: ink, 'stroke-width': 1 }, svg);
   const every = W < 520 ? 3 : W < 800 ? 2 : 1;
-  xs.forEach((q, i) => { if (i % every) return; const t = el('text', { x: X(i), y: H - m.b + 18, 'text-anchor': 'middle', 'font-size': 12, fill: mute }, svg); t.textContent = q.replace('Q', ' Q'); });
   const ci = cfg.markerPos ?? xs.indexOf('2022Q4');
+  const shown = [...new Set([0, n - 1, Number.isInteger(ci) && ci >= 0 ? ci : 0])];
+  for (let i = 0; i < n; i++) if (shown.every(j => Math.abs(i - j) >= every)) shown.push(i);
+  xs.forEach((q, i) => { if (!shown.includes(i)) return; const t = el('text', { x: X(i), y: H - m.b + 20, 'text-anchor': 'middle', 'font-size': 12, fill: mute }, svg); t.textContent = q.replace('Q', ' Q'); if (W < 520 && i === n - 1) t.setAttribute('x', Math.min(X(i), W - t.getComputedTextLength() / 2)); });
   if (ci >= 0 && cfg.marker !== false) {
     el('line', { x1: X(ci), x2: X(ci), y1: m.t, y2: H - m.b, stroke: css('--red'), 'stroke-dasharray': '3 4', 'stroke-width': 1.5 }, svg);
-    const t = el('text', { x: X(ci) + 6, y: m.t + 12, 'font-size': 12, fill: css('--red') }, svg); t.textContent = 'ChatGPT';
+    const t = el('text', { x: X(ci) + 6, y: m.t + 12, 'font-size': 12, fill: css('--red-ink') }, svg); t.textContent = 'ChatGPT';
   }
   if (cfg.band) {
     const pts = cfg.band.map((b, i) => `${X(i)},${Y(b.hi)}`).concat(cfg.band.map((b, i) => `${X(i)},${Y(b.lo)}`).reverse());
@@ -249,7 +268,7 @@ function lineChart(svg, cfg) {
     const i = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / ((W - m.l - m.r) / Math.max(1, n - 1)))));
     guide.setAttribute('x1', X(i)); guide.setAttribute('x2', X(i)); guide.setAttribute('visibility', 'visible');
     tip.textContent = '';
-    const head = document.createElement('div'); head.textContent = qLabel(xs[i]); head.style.fontWeight = 700; tip.appendChild(head);
+    const head = document.createElement('div'); head.textContent = qLabel(xs[i]); head.style.fontWeight = 600; tip.appendChild(head);
     cfg.series.forEach(s => { const row = document.createElement('div'); const v = s.values[i]; row.textContent = `${s.name}: ${v == null ? 'hidden' : cfg.fmt(v)}`; tip.appendChild(row); });
     if (cfg.band) { const row = document.createElement('div'); row.textContent = `95% CI ${cfg.fmt(cfg.band[i].lo)} to ${cfg.fmt(cfg.band[i].hi)}`; tip.appendChild(row); }
     tip.style.display = 'block';
@@ -272,7 +291,7 @@ const defs = [
 function drawTrend() {
   const rows = D.trends[sample], xs = D.quarters;
   lineChart(trendSvg, {
-    x: xs, fmt: v => v.toFixed(1),
+    x: xs, fmt: v => v.toFixed(1), tick: (v, d) => v.toFixed(d),
     series: defs.map(d => ({ name: d.name, color: d.color(), dash: d.dash, width: d.width, values: xs.map(q => { const r = rows.find(r => r.q === q && r.grp === d.grp && r.fifth === d.fifth); return r ? r.idx : null; }) })),
   });
 }
@@ -287,7 +306,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 const eventSvg = document.getElementById('event-svg');
 function drawEvent() {
   const ev = D.event;
-  lineChart(eventSvg, { x: ev.map(e => e.quarter), zero: 0, fmt: v => fmt(v), band: ev.map(e => ({ lo: e.lo, hi: e.hi })), series: [{ name: 'Estimate', color: css('--red'), values: ev.map(e => e.pct) }] });
+  lineChart(eventSvg, { x: ev.map(e => e.quarter), zero: 0, fmt: v => fmt(v), tick: fmt0, band: ev.map(e => ({ lo: e.lo, hi: e.hi })), series: [{ name: 'Estimate', color: css('--red'), values: ev.map(e => e.pct) }] });
 }
 
 // Forest
@@ -297,9 +316,9 @@ const labels = {
   'Ages 21-25 vs 30-59': 'Ages 21–25 vs 30–59',
   'Ages 20-24 vs 35-59': 'Ages 20–24 vs 35–59',
   'Ages 22-29 vs 30-49': 'Ages 22–29 vs 30–49',
-  'Binary: ILO Gradient 3-4 occupations vs rest': "ILO's highest-exposure jobs vs the rest",
+  'Binary: ILO Gradient 3-4 occupations vs rest': 'ILO’s highest-exposure jobs vs the rest',
   'White-collar jobs only (ISCO 1-4), salaried': 'Salaried office & professional jobs',
-  'White-collar salaried, binary ILO Gradient 3-4': "Office jobs, ILO's highest-exposure vs rest",
+  'White-collar salaried, binary ILO Gradient 3-4': 'Office jobs, ILO’s highest-exposure vs rest',
   'Salaried employees only (per 1 SD)': 'Salaried employees only',
   'Salaried employees only, binary top fifth': 'Salaried, most exposed fifth vs rest',
   'Salaried graduates only': 'Salaried graduates only',
@@ -327,7 +346,7 @@ forest('sg-forest', D.sg_results, {
 const sgSvg = document.getElementById('sg-svg');
 function drawSg() {
   const ev = D.sg_event;
-  lineChart(sgSvg, { x: ev.map(e => e.quarter), zero: 0, fmt: v => fmt(v), markerPos: ev.findIndex(e => e.quarter === '2023') - 0.5, band: ev.map(e => ({ lo: e.lo, hi: e.hi })), series: [{ name: 'Estimate', color: css('--red'), values: ev.map(e => e.pct) }] });
+  lineChart(sgSvg, { x: ev.map(e => e.quarter), zero: 0, fmt: v => fmt(v), tick: fmt0, markerPos: ev.findIndex(e => e.quarter === '2023') - 0.5, band: ev.map(e => ({ lo: e.lo, hi: e.hi })), series: [{ name: 'Estimate', color: css('--red'), values: ev.map(e => e.pct) }] });
 }
 
 // Explorer
@@ -337,8 +356,8 @@ let current = D.occupations.find(o => o.code === '251') || D.occupations[0];
 const maxIlo = Math.max(...D.occupations.map(o => o.ilo || 0));
 function renderList() {
   const term = q.value.trim().toLowerCase();
-  const hits = D.occupations.filter(o => !term || o.label.toLowerCase().includes(term) || o.code.startsWith(term)).slice(0, 60);
-  list.innerHTML = hits.length ? hits.map(o => `<li><button data-c="${esc(o.code)}" aria-current="${o.code === current.code}"><span>${esc(o.label)}</span><span><span class="bar" style="width:${((o.ilo || 0) / maxIlo * 60).toFixed(0)}px"></span></span></button></li>`).join('') : '<li class="mute" style="padding:10px 4px">No matching job. Try a shorter word.</li>';
+  const hits = D.occupations.filter(o => !term || o.label.toLowerCase().includes(term) || o.code.startsWith(term));
+  list.innerHTML = hits.length ? hits.map(o => `<li><button data-c="${esc(o.code)}" aria-current="${o.code === current.code}"><span>${esc(o.label)}</span><span><span class="bar" style="width:${((o.ilo || 0) / maxIlo * 60).toFixed(0)}px"></span></span></button></li>`).join('') : '<li class="mute empty">No matching job. Try a shorter word.</li>';
 }
 function drawOcc() {
   setT('occ-name', current.label);
@@ -346,7 +365,7 @@ function drawOcc() {
   setT('occ-grad', current.grad);
   setT('occ-code', 'NCO-2015 code ' + current.code);
   const xs = D.quarters;
-  lineChart(occSvg, { x: xs, fmt: v => Math.round(v).toLocaleString('en-IN') + 'k', series: [
+  lineChart(occSvg, { x: xs, fmt: v => Math.round(v).toLocaleString('en-IN') + 'k', tick: (v, d) => v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d }) + 'k', series: [
     { name: 'Ages 20–29', color: css('--red'), values: xs.map(x => (current.series.young || {})[x] ?? null) },
     { name: 'Ages 30–59', color: css('--ink'), values: xs.map(x => (current.series.older || {})[x] ?? null) },
   ] });
@@ -356,6 +375,7 @@ q.addEventListener('input', renderList);
 
 const all = () => { drawTrend(); drawEvent(); drawSg(); drawOcc(); };
 renderList(); all();
+{ const cur = list.querySelector('[aria-current=true]'); if (cur) list.scrollTop += cur.getBoundingClientRect().top - list.getBoundingClientRect().top - (list.clientHeight - cur.offsetHeight) / 2; }
 const ro = new ResizeObserver(() => all());
 ro.observe(document.getElementById('trend-chart'));
 const mo = new MutationObserver(() => all());
