@@ -1,4 +1,4 @@
-# Handoff for Claude Code
+# Project notes
 
 Project: student research paper + website, "Has generative AI hit young workers in India and Singapore?"
 Author: Aarush Agrawal (student, India). Goal: working paper on SSRN + public website/dashboard + open code, fast, for a university-application CV.
@@ -14,7 +14,6 @@ Done:
   - `docs/dashboard.html` is only a redirect to `research/dashboard.html` (old address).
   - All pages are dark for every visitor (`color-scheme:dark` + `<meta name="color-scheme" content="dark">`; the student preferred black). The light palette is still in the `light-dark()` values: switch `color-scheme` back to `light dark` to follow the visitor's device again.
   - Design was polished with the unslop skill (github.com/heydamir/unslop, CC BY 4.0) in polish mode: no emoji, no exclamation marks, no all-caps labels, headings weight 600, 4px spacing grid, one easing curve. Keep to that when editing.
-- A private copy of the dashboard also exists as a claude.ai artifact: https://claude.ai/artifact/3uYBPZtnZfJHSJNCvyiRAQ
 
 Not done (next steps, in order):
 1. DONE (12 Dec 2026): public repo github.com/aarushagrawal267-maker/India-Singapore-research-, GitHub Pages from `main` /docs, links checked.

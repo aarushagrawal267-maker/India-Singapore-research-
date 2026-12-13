@@ -56,6 +56,6 @@ Test the India pipeline without real data: `PRACTICE=1 python src/make_practice_
 - `index.html`: interactive explorer for a general audience (job AI-exposure checker, "draw the line" game, map of all 127 Indian jobs, Singapore "trend trap", quiz). Its data, `docs/data/explore_data.js`, is rebuilt from published aggregates by `python src/build_explore.py` (no microdata needed).
 - `research/index.html` and `research/dashboard.html`: the main research overview and research dashboard (`python src/build_dashboard.py` rebuilds the dashboard; it needs the processed PLFS data).
 
-## Licence and AI use
+## Licence
 
-Code: MIT (see `LICENSE`). Data keep their own terms. Analysis code was written with help from Claude (Anthropic); the research questions, interpretation and paper are the author's.
+Code: MIT (see `LICENSE`). Data keep their own terms.
