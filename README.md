@@ -1,6 +1,8 @@
 # Has generative AI hit young workers in India and Singapore?
 
-Independent research by **Aarush Agrawal** (2026). Working paper forthcoming on SSRN.
+Independent research by **Aarush Agrawal** (2026).
+
+**Read the working paper:** [docs/paper.pdf](docs/paper.pdf) (12 pages). An SSRN version will follow.
 
 **Website and interactive dashboard:** see the GitHub Pages link in this repository's About section.
 
@@ -14,7 +16,7 @@ After ChatGPT (November 2022), young workers in AI-exposed jobs in the United St
 |---|---|---|---|
 | India, young (20–29) vs older (30–59), per 1 SD AI exposure | −2.5% | −5.4% to +0.4% | No clear effect |
 | India, salaried office and professional jobs | +3.8% | −2.3% to +10.1% | No decline |
-| Singapore, break after ChatGPT allowing for 2015–2022 trend | −0.5% | −11.0% to +11.3% | No clear effect |
+| Singapore, break after ChatGPT allowing for 2015–2022 trend | −0.5% | −11.0% to +11.4% | No clear effect |
 | Singapore, simple before/after (ignores the trend) | −12.2% | −22.8% to −0.2% | Misleading: decline began in 2015 |
 | United States (Stanford Digital Economy Lab, benchmark) | −19% | | Sharp fall after ChatGPT |
 

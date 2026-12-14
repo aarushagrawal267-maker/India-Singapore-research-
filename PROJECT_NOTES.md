@@ -55,5 +55,5 @@ Optional check: `KEEP_OUTLIERS=1 python src/build_panel.py && KEEP_OUTLIERS=1 py
 ## Main results
 
 India: -2.5% [95% CI -5.4, +0.4], p = 0.09. Salaried office/professional jobs: +3.8% (p = 0.23). 15 robustness versions mostly -2% to -3%; two significant versions (most-exposed fifth -7.1%, ages 20-24 -6.7%) are not supported by event studies. No break after ChatGPT in the event study.
-Singapore: simple before/after -12.2% [-22.8, -0.2], but a steady decline since 2015 (about -2.2%/year relative); trend-adjusted break after ChatGPT -0.5% [-11.0, +11.3], p = 0.94.
+Singapore: simple before/after -12.2% [-22.8, -0.2], but a steady decline since 2015 (about -2.2%/year relative); trend-adjusted break after ChatGPT -0.5% [-11.0, +11.4], p = 0.94.
 Headline: no ChatGPT shock to young workers' jobs in India or Singapore yet, unlike the US.

@@ -62,12 +62,12 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
     <p class="lede">After ChatGPT, young workers in AI-exposed jobs in the United States fell sharply behind. Using national labour force surveys, I test whether the same has happened in India and Singapore. So far, it has not.</p>
     <div class="figs">
       <div class="fig"><div class="big">−2.5%</div><b>India, not significant</b><p>Young (20–29) vs older (30–59) workers, per 1 SD more AI exposure, after ChatGPT. 95% CI −5.4% to +0.4%.</p></div>
-      <div class="fig"><div class="big">−0.5%</div><b>Singapore, not significant</b><p>Same comparison, after allowing for a decline that began in 2015. 95% CI −11.0% to +11.3%.</p></div>
+      <div class="fig"><div class="big">−0.5%</div><b>Singapore, not significant</b><p>Same comparison, after allowing for a decline that began in 2015. 95% CI −11.0% to +11.4%.</p></div>
       <div class="fig"><div class="big red">−19%</div><b>United States, benchmark</b><p>Young workers in AI-exposed jobs vs less-exposed peers, 2022–2026 (Stanford Digital Economy Lab)</p></div>
     </div>
     <div class="cta">
       <a class="btn main" href="dashboard.html">Open the interactive dashboard</a>
-      <a class="btn" id="paper-link" href="#cite" aria-disabled="true" tabindex="-1">Working paper (coming soon)</a>
+      <a class="btn" id="paper-link" href="../paper.pdf">Read the paper (PDF)</a>
       <a class="btn" id="code-link" href="#code">Code and data</a>
     </div>
   </div>
@@ -133,7 +133,7 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 </style>
 <section class="wrap" id="cite">
   <h2>Paper and citation</h2>
-  <p>The working paper will be posted on SSRN. Until then, please cite the project as:</p>
+  <p><a href="../paper.pdf">Read the full working paper (PDF, 12 pages).</a> Please cite it as:</p>
   <div class="citebox" id="cite-text">Agrawal, A. (2026). Has Generative AI Hit Young Workers in India and Singapore? Evidence from Labour Force Surveys. Working paper.</div>
   <button class="copy" id="copy-btn" type="button">Copy citation</button>
 </section>
@@ -159,8 +159,6 @@ footer.wrap::before{content:"";display:block;height:1px;background:var(--rule);m
     const url = `https://github.com/${user}/${repo}`;
     for (const id of ['repo-link', 'code-link', 'nav-code']) document.getElementById(id).href = url;
   }
-  // The working-paper link is not live yet: ignore clicks until it points to SSRN.
-  for (const a of document.querySelectorAll('a[aria-disabled=true]')) a.addEventListener('click', e => e.preventDefault());
   const btn = document.getElementById('copy-btn');
   btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(document.getElementById('cite-text').textContent); btn.textContent = 'Copied'; }
