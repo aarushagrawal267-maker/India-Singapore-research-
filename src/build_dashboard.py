@@ -29,12 +29,12 @@ def main():
     cells = pd.read_parquet(C.PROCESSED / "cells.parquet")
     out = {}
     res = pd.read_csv(C.OUTPUTS / "results.csv")
-    out["results"] = res[["specification", "pct_effect", "ci_low_pct", "ci_high_pct", "p_value"]].round(2).to_dict("records")
+    out["results"] = res[["specification", "pct_effect", "ci_low_pct", "ci_high_pct", "p_value"]].round(4).to_dict("records")
     es = pd.read_csv(C.OUTPUTS / "event_study.csv")
     es["pct"] = 100 * (np.exp(es.b) - 1)
     es["lo"] = 100 * (np.exp(es.b - 1.96 * es.se) - 1)
     es["hi"] = 100 * (np.exp(es.b + 1.96 * es.se) - 1)
-    out["event"] = es[["quarter", "pct", "lo", "hi"]].round(2).to_dict("records")
+    out["event"] = es[["quarter", "pct", "lo", "hi"]].round(4).to_dict("records")
     out["trends"] = {"all": trend(cells, {}), "salaried": trend(cells, {"salaried_only": True}),
                      "whitecollar": trend(cells, {"salaried_only": True, "white_collar": True})}
 
@@ -66,9 +66,9 @@ def main():
 
     r = pd.read_csv(SG / "results.csv")
     r = r[r.se_type.str.startswith("clustered")]
-    out["sg_results"] = r[["specification", "pct_effect", "ci_low_pct", "ci_high_pct", "p_value"]].round(2).to_dict("records")
+    out["sg_results"] = r[["specification", "pct_effect", "ci_low_pct", "ci_high_pct", "p_value"]].round(4).to_dict("records")
     e = pd.read_csv(SG / "event_study.csv")
-    out["sg_event"] = e.assign(quarter=e.year.astype(str))[["quarter", "pct", "lo", "hi"]].round(2).to_dict("records")
+    out["sg_event"] = e.assign(quarter=e.year.astype(str))[["quarter", "pct", "lo", "hi"]].round(4).to_dict("records")
 
     data = json.dumps(out, separators=(",", ":")).replace("<", "\\u003c")
     tpl = (C.ROOT / "docs" / "research" / "dashboard_template.html").read_text()
